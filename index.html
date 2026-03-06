@@ -8,6 +8,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- html2pdf Library for PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
     
@@ -101,140 +103,187 @@
             visibility: visible;
             pointer-events: auto;
         }
+        
+        /* Login Screen Full Background Style */
+        .bg-login-image {
+            background-image: url('https://storage.googleapis.com/akm1983/Gemini_Generated_Image_c32y71c32y71c32y.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
     </style>
 </head>
 <body class="bg-gray-50 text-right pb-20">
 
-    <!-- Header -->
-    <header class="bg-white border-b shadow-sm sticky top-0 z-50 print:static print:shadow-none print:border-none">
-        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
-            <div class="flex items-center gap-2">
-                <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold">
-                    <i data-lucide="globe"></i>
-                </div>
-                <div>
-                    <h1 class="text-xl font-bold text-gray-800">المرشد في الزيارة الإشرافية</h1>
-                    <div class="flex items-center gap-2">
-                        <p class="text-xs text-gray-500 hidden sm:block">الدراسات الاجتماعية</p>
-                        <span id="save-status" class="text-xs text-emerald-600 font-bold opacity-0 transition-opacity duration-500">
-                            <i data-lucide="check" class="inline w-3 h-3"></i> تم الحفظ
-                        </span>
+    <!-- Login Screen -->
+    <div id="login-screen" class="fixed inset-0 z-[200] bg-login-image flex flex-col items-center justify-center p-4 transition-opacity duration-500 ease-in-out print:hidden relative">
+        <!-- Overlay to make text readable -->
+        <div class="absolute inset-0 bg-black bg-opacity-60 backdrop-blur-sm"></div>
+        
+        <div class="relative z-10 bg-white/10 p-8 rounded-3xl backdrop-blur-md shadow-2xl flex flex-col items-center max-w-md w-full text-center border border-white/20 transform transition-all">
+            
+            <!-- Icon/Logo Placeholder -->
+            <div class="w-20 h-20 bg-indigo-600/90 rounded-full flex items-center justify-center mb-6 shadow-lg border-2 border-white/50">
+                <i data-lucide="compass" class="w-10 h-10 text-white"></i>
+            </div>
+
+            <!-- Welcome Text -->
+            <h1 class="text-4xl font-bold text-white mb-3 tracking-wide drop-shadow-md">المرشد الإشرافي</h1>
+            <p class="text-gray-200 mb-10 text-base leading-relaxed">نظام التقييم الإلكتروني المتكامل للزيارات الإشرافية - مادة الدراسات الاجتماعية</p>
+            
+            <!-- Login Button -->
+            <button onclick="enterApp()" class="group flex items-center justify-center gap-3 w-full bg-white text-indigo-700 px-6 py-4 rounded-xl font-bold text-lg shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)] transition-all duration-300 transform hover:-translate-y-1 hover:bg-indigo-50">
+                <span>ابدأ التقييم</span>
+                <i data-lucide="arrow-left" class="w-6 h-6 transition-transform group-hover:-translate-x-2"></i>
+            </button>
+            
+            <div class="mt-8 pt-6 border-t border-white/20 w-full text-xs text-gray-300/80">
+                تصميم: أ. عبدالله بن خلف الرواحي
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container (Hidden initially) -->
+    <div id="main-app-container" class="hidden opacity-0 transition-opacity duration-500 ease-in-out">
+        <!-- Header -->
+        <header class="bg-white border-b shadow-sm sticky top-0 z-50 print:static print:shadow-none print:border-none">
+            <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold">
+                        <i data-lucide="globe"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">المرشد في الزيارة الإشرافية</h1>
+                        <div class="flex items-center gap-2">
+                            <p class="text-xs text-gray-500 hidden sm:block">الدراسات الاجتماعية</p>
+                            <span id="save-status" class="text-xs text-emerald-600 font-bold opacity-0 transition-opacity duration-500">
+                                <i data-lucide="check" class="inline w-3 h-3"></i> تم الحفظ
+                            </span>
+                        </div>
                     </div>
                 </div>
-            </div>
-            
-            <!-- Actions Toolbar -->
-            <div class="flex flex-wrap gap-2 print-hidden items-center">
-                <!-- Hidden File Input for Import -->
-                <input type="file" id="import-file" class="hidden" accept=".json" onchange="handleFileImport(this)">
-
-                <button onclick="createNewVisit()" class="flex items-center gap-2 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 px-3 py-2 rounded-lg transition-colors text-sm font-medium" title="مسح الحقول لبدء زيارة جديدة">
-                    <i data-lucide="plus-circle" class="w-4 h-4 text-indigo-600"></i>
-                    <span class="hidden md:inline">جديد</span>
-                </button>
-
-                <button onclick="saveCurrentVisit()" class="flex items-center gap-2 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 text-indigo-700 px-3 py-2 rounded-lg transition-colors text-sm font-medium" title="حفظ الزيارة الحالية في السجل">
-                    <i data-lucide="save" class="w-4 h-4"></i>
-                    <span class="hidden md:inline">حفظ</span>
-                </button>
-
-                <button onclick="toggleHistoryModal()" class="flex items-center gap-2 bg-gray-800 hover:bg-gray-900 text-white px-3 py-2 rounded-lg transition-colors text-sm font-medium" title="عرض الزيارات السابقة">
-                    <i data-lucide="history" class="w-4 h-4"></i>
-                    <span class="hidden md:inline">السجل</span>
-                </button>
                 
-                <div class="w-px h-6 bg-gray-300 mx-1"></div>
+                <!-- Actions Toolbar -->
+                <div class="flex flex-wrap gap-2 print-hidden items-center">
+                    <!-- Hidden File Input for Import -->
+                    <input type="file" id="import-file" class="hidden" accept=".json" onchange="handleFileImport(this)">
 
-                <!-- Database Management Buttons -->
-                <button onclick="exportDatabase()" class="flex items-center gap-2 bg-orange-50 border border-orange-200 hover:bg-orange-100 text-orange-700 px-3 py-2 rounded-lg transition-colors text-sm font-medium" title="تصدير قاعدة البيانات لملف">
-                    <i data-lucide="download" class="w-4 h-4"></i>
-                    <span class="hidden md:inline">تصدير</span>
-                </button>
+                    <button onclick="createNewVisit()" class="flex items-center gap-2 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 px-3 py-2 rounded-lg transition-colors text-sm font-medium" title="مسح الحقول لبدء زيارة جديدة">
+                        <i data-lucide="plus-circle" class="w-4 h-4 text-indigo-600"></i>
+                        <span class="hidden md:inline">جديد</span>
+                    </button>
 
-                <button onclick="document.getElementById('import-file').click()" class="flex items-center gap-2 bg-orange-50 border border-orange-200 hover:bg-orange-100 text-orange-700 px-3 py-2 rounded-lg transition-colors text-sm font-medium" title="استيراد قاعدة البيانات من ملف">
-                    <i data-lucide="upload" class="w-4 h-4"></i>
-                    <span class="hidden md:inline">استيراد</span>
-                </button>
+                    <button onclick="saveCurrentVisit()" class="flex items-center gap-2 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 text-indigo-700 px-3 py-2 rounded-lg transition-colors text-sm font-medium" title="حفظ الزيارة الحالية في السجل">
+                        <i data-lucide="save" class="w-4 h-4"></i>
+                        <span class="hidden md:inline">حفظ</span>
+                    </button>
 
-                <div class="w-px h-6 bg-gray-300 mx-1 hidden sm:block"></div>
+                    <button onclick="toggleHistoryModal()" class="flex items-center gap-2 bg-gray-800 hover:bg-gray-900 text-white px-3 py-2 rounded-lg transition-colors text-sm font-medium" title="عرض الزيارات السابقة">
+                        <i data-lucide="history" class="w-4 h-4"></i>
+                        <span class="hidden md:inline">السجل</span>
+                    </button>
+                    
+                    <div class="w-px h-6 bg-gray-300 mx-1"></div>
 
-                <button onclick="generateSummary()" class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-lg transition-colors text-sm font-medium">
-                    <i data-lucide="table" class="w-4 h-4"></i>
-                    <span class="hidden sm:inline">التقرير</span>
-                </button>
-                <button onclick="window.print()" class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg transition-colors text-sm font-medium">
-                    <i data-lucide="printer" class="w-4 h-4"></i>
-                    <span class="hidden sm:inline">طباعة</span>
-                </button>
+                    <!-- Database Management Buttons -->
+                    <button onclick="exportDatabase()" class="flex items-center gap-2 bg-orange-50 border border-orange-200 hover:bg-orange-100 text-orange-700 px-3 py-2 rounded-lg transition-colors text-sm font-medium" title="تصدير قاعدة البيانات لملف">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span class="hidden md:inline">تصدير</span>
+                    </button>
+
+                    <button onclick="document.getElementById('import-file').click()" class="flex items-center gap-2 bg-orange-50 border border-orange-200 hover:bg-orange-100 text-orange-700 px-3 py-2 rounded-lg transition-colors text-sm font-medium" title="استيراد قاعدة البيانات من ملف">
+                        <i data-lucide="upload" class="w-4 h-4"></i>
+                        <span class="hidden md:inline">استيراد</span>
+                    </button>
+
+                    <div class="w-px h-6 bg-gray-300 mx-1 hidden sm:block"></div>
+
+                    <button onclick="generateSummary()" class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-lg transition-colors text-sm font-medium">
+                        <i data-lucide="table" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">التقرير</span>
+                    </button>
+                    
+                    <!-- PDF Download Button (Works in AppsGeyser) -->
+                    <button onclick="downloadPDF()" id="btn-pdf" class="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg transition-colors text-sm font-medium" title="تحميل ملف PDF (يعمل في التطبيق)">
+                        <i data-lucide="file-down" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">PDF</span>
+                    </button>
+
+                    <!-- Regular Print Button -->
+                    <button onclick="window.print()" class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg transition-colors text-sm font-medium">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">طباعة</span>
+                    </button>
+                </div>
             </div>
-        </div>
-    </header>
+        </header>
 
-    <main class="max-w-5xl mx-auto px-4 py-8 print:py-2">
-        
-        <!-- Hidden input to store visit ID if editing -->
-        <input type="hidden" id="visit_id" data-save-key="visit_id">
+        <main id="app-content" class="max-w-5xl mx-auto px-4 py-8 print:py-2">
+            
+            <!-- Hidden input to store visit ID if editing -->
+            <input type="hidden" id="visit_id" data-save-key="visit_id">
 
-        <!-- Basic Info Section -->
-        <section class="bg-white rounded-xl shadow-sm border p-6 mb-8 print:shadow-none print:border-gray-300 print:mb-4">
-            <h2 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2 border-b pb-2">
-                <i data-lucide="school" class="text-indigo-500 w-5 h-5"></i>
-                بيانات الزيارة
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="basic-info-container">
-                <!-- Inputs generated by JS -->
+            <!-- Basic Info Section -->
+            <section class="bg-white rounded-xl shadow-sm border p-6 mb-8 print:shadow-none print:border-gray-300 print:mb-4">
+                <h2 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2 border-b pb-2">
+                    <i data-lucide="school" class="text-indigo-500 w-5 h-5"></i>
+                    بيانات الزيارة
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="basic-info-container">
+                    <!-- Inputs generated by JS -->
+                </div>
+            </section>
+
+            <!-- Evaluation Domains Container -->
+            <div id="domains-container" class="space-y-6 print:space-y-4">
+                <!-- Content generated by JS -->
             </div>
-        </section>
 
-        <!-- Evaluation Domains Container -->
-        <div id="domains-container" class="space-y-6 print:space-y-4">
-            <!-- Content generated by JS -->
-        </div>
-
-        <!-- Summary Report Section (Hidden by default) -->
-        <div id="summary-section" class="hidden mt-12 bg-white rounded-xl shadow-sm border p-6 print:block print:shadow-none print:border-none print:mt-8 break-before-page">
-            <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2 border-b pb-2">
-                <i data-lucide="clipboard-list" class="text-emerald-600 w-6 h-6"></i>
-                التقرير التجميعي للزيارة
-            </h2>
-            <div class="overflow-x-auto">
-                <table class="w-full text-sm text-right border-collapse">
-                    <thead class="bg-gray-100 text-gray-700 font-bold">
-                        <tr>
-                            <th class="border p-3 w-16 text-center">م</th>
-                            <th class="border p-3 w-1/4">البند</th>
-                            <th class="border p-3 w-16 text-center">التقدير</th>
-                            <th class="border p-3">الملاحظات (الإجادة / التطوير)</th>
-                            <th class="border p-3 w-1/4 text-blue-800">التوصيات</th>
-                        </tr>
-                    </thead>
-                    <tbody id="summary-table-body">
-                        <!-- Rows generated by JS -->
-                    </tbody>
-                </table>
+            <!-- Summary Report Section (Hidden by default) -->
+            <div id="summary-section" class="hidden mt-12 bg-white rounded-xl shadow-sm border p-6 print:block print:shadow-none print:border-none print:mt-8 break-before-page">
+                <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2 border-b pb-2">
+                    <i data-lucide="clipboard-list" class="text-emerald-600 w-6 h-6"></i>
+                    التقرير التجميعي للزيارة
+                </h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-right border-collapse">
+                        <thead class="bg-gray-100 text-gray-700 font-bold">
+                            <tr>
+                                <th class="border p-3 w-16 text-center">م</th>
+                                <th class="border p-3 w-1/4">البند</th>
+                                <th class="border p-3 w-16 text-center">التقدير</th>
+                                <th class="border p-3">الملاحظات (الإجادة / التطوير)</th>
+                                <th class="border p-3 w-1/4 text-blue-800">التوصيات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summary-table-body">
+                            <!-- Rows generated by JS -->
+                        </tbody>
+                    </table>
+                </div>
             </div>
-        </div>
 
-        <!-- Footer Signature Area (Print Only) -->
-        <div class="hidden print:flex mt-12 justify-between px-8">
-            <div class="text-center">
-                <p class="font-bold mb-8">توقيع المعلم</p>
-                <div class="w-48 border-b border-gray-400"></div>
+            <!-- Footer Signature Area (Print Only) -->
+            <div id="signature-area" class="hidden print:flex mt-12 justify-between px-8">
+                <div class="text-center">
+                    <p class="font-bold mb-8">توقيع المعلم</p>
+                    <div class="w-48 border-b border-gray-400"></div>
+                </div>
+                <div class="text-center">
+                    <p class="font-bold mb-8">توقيع المشرف/المدير</p>
+                    <div class="w-48 border-b border-gray-400"></div>
+                </div>
             </div>
-            <div class="text-center">
-                <p class="font-bold mb-8">توقيع المشرف/المدير</p>
-                <div class="w-48 border-b border-gray-400"></div>
-            </div>
-        </div>
 
-        <!-- Credits -->
-        <div class="mt-8 text-center text-gray-400 text-sm print-hidden flex flex-col gap-1">
-            <p>المصمم أ. عبدالله بن خلف الرواحي</p>
-        </div>
-    </main>
+            <!-- Credits -->
+            <div class="mt-8 text-center text-gray-400 text-sm print-hidden flex flex-col gap-1">
+                <p>المصمم أ. عبدالله بن خلف الرواحي</p>
+            </div>
+        </main>
+    </div> <!-- End Main App Container -->
 
     <!-- History Modal -->
-    <div id="history-modal" class="modal hidden fixed inset-0 z-[100] flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm p-4 print-hidden">
+    <div id="history-modal" class="modal hidden fixed inset-0 z-[300] flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm p-4 print-hidden">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden">
             <div class="p-4 border-b flex justify-between items-center bg-gray-50">
                 <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
@@ -265,6 +314,97 @@
     </div>
 
     <script>
+        // ==========================================
+        //  DATABASE IMPORT/EXPORT & HISTORY
+        // ==========================================
+        const DRAFT_KEY = 'supervisory_form_draft_v2';
+        const HISTORY_KEY = 'supervisory_visits_history';
+
+        // --- Navigation Logic ---
+        function enterApp() {
+            const loginScreen = document.getElementById('login-screen');
+            const mainApp = document.getElementById('main-app-container');
+
+            // 1. Fade out login screen
+            loginScreen.classList.add('opacity-0');
+
+            // 2. Wait for transition, then hide login and show main app
+            setTimeout(() => {
+                loginScreen.classList.add('hidden');
+                mainApp.classList.remove('hidden');
+                
+                // Force reflow to ensure transition works
+                void mainApp.offsetWidth;
+                
+                // Fade in main app
+                mainApp.classList.remove('opacity-0');
+            }, 500); // Matches duration-500 in CSS
+        }
+
+        // --- PDF Generation Function (Optimized for Mobile) ---
+        function downloadPDF() {
+            // 1. Check if library exists
+            if (typeof html2pdf === 'undefined') {
+                alert('عذراً، مكتبة PDF لم يتم تحميلها بشكل صحيح. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.');
+                return;
+            }
+
+            const btn = document.getElementById('btn-pdf');
+            const originalText = btn.innerHTML;
+            
+            // 2. Show loading state
+            btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> جاري التحميل...';
+            btn.disabled = true;
+            lucide.createIcons();
+
+            // 3. Ensure summary is generated
+            generateSummary();
+            
+            const element = document.getElementById('app-content');
+            const teacherName = document.getElementById('teacher_name').value || 'جديد';
+            
+            // 4. Optimized Options for Mobile WebViews
+            const opt = {
+                margin:       0.2,
+                filename:     `تقرير_زيارة_${teacherName}.pdf`,
+                image:        { type: 'jpeg', quality: 0.95 },
+                html2canvas:  { 
+                    scale: 1, // Reduced scale to prevent memory crashes on mobile
+                    useCORS: true, 
+                    logging: false,
+                    letterRendering: true,
+                    scrollY: 0
+                },
+                jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+
+            // Temporarily show the signature area
+            const sigArea = document.getElementById('signature-area');
+            sigArea.classList.remove('hidden');
+            sigArea.classList.add('flex');
+
+            // 5. Generate with error handling
+            html2pdf().set(opt).from(element).save()
+                .then(() => {
+                    // Success Clean up
+                    sigArea.classList.add('hidden');
+                    sigArea.classList.remove('flex');
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    lucide.createIcons();
+                })
+                .catch((err) => {
+                    // Error Handling
+                    console.error("PDF Error:", err);
+                    alert('حدث خطأ أثناء إنشاء ملف PDF. قد تكون الصفحة كبيرة جداً لذاكرة الهاتف.\nالخطأ: ' + err.message);
+                    sigArea.classList.add('hidden');
+                    sigArea.classList.remove('flex');
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    lucide.createIcons();
+                });
+        }
+
         // --- Shared Constants ---
         const Q_QUANTITY = ["الجميع تقريباً", "معظم / أكثر", "أغلب / الأغلبية", "قليل / محدود", "نادر / منعدم"];
         const Q_QUALITY = ["متميزة / كفاءة عالية", "جيدة / فاعلة", "ملائمة / مناسبة", "غير ملائمة / محدودة", "ضعيفة / تحتاج تدخل"];
@@ -764,6 +904,43 @@
         ];
 
         // --- Helper Functions ---
+        function createInputGroup(label, icon, type = "text", value = "", id) {
+            return `
+                <div class="flex flex-col gap-1">
+                    <label class="text-sm font-medium text-gray-700 flex items-center gap-1">
+                        <i data-lucide="${icon}" class="w-4 h-4"></i> ${label}
+                    </label>
+                    <input 
+                        type="${type}" 
+                        value="${value}" 
+                        id="${id}"
+                        data-save-key="${id}"
+                        class="save-target border rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none print:border-none print:border-b print:rounded-none print:px-0"
+                        oninput="saveToDraft()"
+                    >
+                </div>
+            `;
+        }
+
+        function createBasicSelect(label, icon, options, id) {
+            const opts = options.map(o => `<option value="${o}">${o}</option>`).join('');
+            return `
+                <div class="flex flex-col gap-1">
+                    <label class="text-sm font-medium text-gray-700 flex items-center gap-1">
+                        <i data-lucide="${icon}" class="w-4 h-4"></i> ${label}
+                    </label>
+                    <select 
+                        id="${id}"
+                        data-save-key="${id}"
+                        class="save-target border rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none bg-white print:border-none print:border-b print:rounded-none print:px-0 print:appearance-none"
+                        onchange="saveToDraft()"
+                    >
+                        <option value="" disabled selected>اختر...</option>
+                        ${opts}
+                    </select>
+                </div>
+            `;
+        }
 
         function createSelect(id, field, options) {
             const optionsHtml = options.map(opt => `<option value="${opt}">${opt}</option>`).join('');
@@ -850,9 +1027,6 @@
 
             if (allSelected && maxIndex !== -1) {
                 // Mapping Index to Score (1 is Best, 5 is Worst)
-                // Index 0 -> 1
-                // Index 1 -> 2
-                // ...
                 const score = maxIndex + 1;
                 
                 ratingDisplay.innerText = score;
@@ -978,58 +1152,67 @@
              return "text-red-600";
         }
 
-        // --- Render Helpers ---
-        function createInputGroup(label, icon, type = "text", value = "", id) {
-            return `
-                <div class="flex flex-col gap-1">
-                    <label class="text-sm font-medium text-gray-700 flex items-center gap-1">
-                        <i data-lucide="${icon}" class="w-4 h-4"></i> ${label}
-                    </label>
-                    <input 
-                        type="${type}" 
-                        value="${value}" 
-                        id="${id}"
-                        data-save-key="${id}"
-                        class="save-target border rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none print:border-none print:border-b print:rounded-none print:px-0"
-                        oninput="saveToDraft()"
-                    >
-                </div>
-            `;
+        function exportDatabase() {
+            try {
+                const history = localStorage.getItem(HISTORY_KEY);
+                const draft = localStorage.getItem(DRAFT_KEY);
+                
+                const data = {
+                    type: 'supervisory_backup',
+                    version: 1,
+                    date: new Date().toISOString(),
+                    history: history ? JSON.parse(history) : [],
+                    draft: draft ? JSON.parse(draft) : {}
+                };
+
+                const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `supervisory_backup_${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            } catch (error) {
+                console.error("Export Error:", error);
+                alert("حدث خطأ أثناء تصدير البيانات.");
+            }
         }
 
-        function createBasicSelect(label, icon, options, id) {
-            const opts = options.map(o => `<option value="${o}">${o}</option>`).join('');
-            return `
-                <div class="flex flex-col gap-1">
-                    <label class="text-sm font-medium text-gray-700 flex items-center gap-1">
-                        <i data-lucide="${icon}" class="w-4 h-4"></i> ${label}
-                    </label>
-                    <select 
-                        id="${id}"
-                        data-save-key="${id}"
-                        class="save-target border rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none bg-white print:border-none print:border-b print:rounded-none print:px-0 print:appearance-none"
-                        onchange="saveToDraft()"
-                    >
-                        <option value="" disabled selected>اختر...</option>
-                        ${opts}
-                    </select>
-                </div>
-            `;
+        function handleFileImport(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (!data.history && !data.draft) {
+                        throw new Error("Invalid format");
+                    }
+
+                    if (confirm(`هل أنت متأكد من استيراد قاعدة البيانات؟\nسيتم استبدال ${data.history ? data.history.length : 0} زيارة سابقة.\nهذا الإجراء لا يمكن التراجع عنه.`)) {
+                        if (data.history) localStorage.setItem(HISTORY_KEY, JSON.stringify(data.history));
+                        if (data.draft) localStorage.setItem(DRAFT_KEY, JSON.stringify(data.draft));
+                        
+                        alert('تم استعادة البيانات بنجاح! سيتم إعادة تحميل الصفحة.');
+                        location.reload();
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('خطأ: ملف البيانات غير صالح أو تالف.');
+                }
+                input.value = '';
+            };
+            reader.readAsText(file);
         }
 
-        // ==========================================
-        //  STORAGE & HISTORY MANAGER
-        // ==========================================
-        
-        const DRAFT_KEY = 'supervisory_form_draft_v2';
-        const HISTORY_KEY = 'supervisory_visits_history';
-
-        // 1. Save to temporary draft (Auto-save)
         function saveToDraft() {
             const data = extractFormData();
             localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
             
-            // Show auto-save indicator
             const status = document.getElementById('save-status');
             status.style.opacity = '1';
             setTimeout(() => { status.style.opacity = '0'; }, 2000);
@@ -1044,7 +1227,6 @@
             return data;
         }
 
-        // 2. Load draft on startup
         function loadDraft() {
             const saved = localStorage.getItem(DRAFT_KEY);
             if (saved) {
@@ -1057,20 +1239,17 @@
                 const el = document.querySelector(`[data-save-key="${key}"]`);
                 if (el) {
                     el.value = data[key];
-                    // Update visual state for Selects
                     if (el.tagName === 'SELECT' && el.value) {
                         el.classList.remove('select-empty');
                         el.classList.add('select-filled');
                     }
                 }
             }
-            // Trigger rating updates
             domains.forEach(domain => {
                 domain.items.forEach(item => updateRating(item.id));
             });
         }
 
-        // 3. Save as Permanent Visit Record
         function saveCurrentVisit() {
             const teacherName = document.getElementById('teacher_name').value.trim();
             const date = document.getElementById('visit_date').value;
@@ -1083,11 +1262,9 @@
             const currentData = extractFormData();
             let history = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
 
-            // Check if we are updating an existing visit
             const existingId = document.getElementById('visit_id').value;
             
             if (existingId) {
-                // Update existing
                 const index = history.findIndex(h => h.id === existingId);
                 if (index !== -1) {
                     history[index] = {
@@ -1101,8 +1278,7 @@
                     alert('تم تحديث بيانات الزيارة بنجاح.');
                 }
             } else {
-                // Create New
-                const newId = Date.now().toString(); // Simple ID
+                const newId = Date.now().toString();
                 const newRecord = {
                     id: newId,
                     teacher: teacherName,
@@ -1113,9 +1289,7 @@
                 };
                 history.push(newRecord);
                 
-                // Set the ID in the form so subsequent saves update this record
                 document.getElementById('visit_id').value = newId;
-                // Update draft to include the ID
                 saveToDraft();
                 
                 alert('تم حفظ الزيارة في السجل بنجاح.');
@@ -1124,12 +1298,9 @@
             localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
         }
 
-        // 4. Create New Visit (Reset)
         function createNewVisit() {
             if (confirm('هل أنت متأكد من بدء زيارة جديدة؟ سيتم مسح الحقول الحالية (تأكد من حفظ الزيارة السابقة أولاً).')) {
-                // Clear form inputs manually
                 document.querySelectorAll('.save-target').forEach(el => {
-                    // Keep school name as default if preferred, but usually reset all except school
                     if(el.id === 'school_name') return; 
                     el.value = '';
                     if(el.tagName === 'SELECT') {
@@ -1138,21 +1309,16 @@
                     }
                 });
                 
-                // Clear Ratings
                 domains.forEach(domain => {
                     domain.items.forEach(item => updateRating(item.id));
                 });
                 
-                // Clear ID
                 document.getElementById('visit_id').value = '';
-
-                // Clear Draft
                 localStorage.removeItem(DRAFT_KEY);
-                saveToDraft(); // Save empty state
+                saveToDraft();
             }
         }
 
-        // 5. History UI & Logic
         function toggleHistoryModal() {
             const modal = document.getElementById('history-modal');
             const isOpen = !modal.classList.contains('hidden');
@@ -1179,7 +1345,6 @@
             
             emptyMsg.classList.add('hidden');
 
-            // Sort by latest first
             history.sort((a, b) => new Date(b.created) - new Date(a.created));
 
             history.forEach(visit => {
@@ -1221,17 +1386,11 @@
                 const visit = history.find(v => v.id === id);
                 
                 if (visit) {
-                    // Apply data
                     applyFormData(visit.data);
-                    
-                    // Ensure ID is set so saves update this record
                     const idField = document.getElementById('visit_id');
                     if(idField) idField.value = id;
-                    
-                    // Save to draft so it persists on reload
                     saveToDraft();
-                    
-                    toggleHistoryModal(); // Close modal
+                    toggleHistoryModal();
                 }
             }
         }
@@ -1241,9 +1400,8 @@
                 let history = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
                 history = history.filter(v => v.id !== id);
                 localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
-                renderHistoryList(); // Refresh list
+                renderHistoryList();
                 
-                // If current open visit is the deleted one, clear ID to prevent update error
                 if (document.getElementById('visit_id').value === id) {
                     document.getElementById('visit_id').value = '';
                 }
@@ -1251,12 +1409,10 @@
         }
 
         function renderApp() {
-            // Data for Dropdowns
             const grades = ["الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر"];
             const periods = ["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "الخامسة", "السادسة"];
             const subjects = ["عام", "جغرافيا", "تاريخ", "تربية وطنية"];
 
-            // Render Basic Info
             const basicInfoContainer = document.getElementById('basic-info-container');
             basicInfoContainer.innerHTML = `
                 ${createInputGroup('اسم المدرسة', 'school', 'text', 'مدرسة بلال بن رباح', 'school_name')}
@@ -1268,7 +1424,6 @@
                 ${createBasicSelect('فرع المادة', 'book', subjects, 'subject_branch')}
             `;
 
-            // Render Domains
             const domainsContainer = document.getElementById('domains-container');
             const domainsHtml = domains.map(domain => `
                 <div class="rounded-xl border shadow-sm overflow-hidden print:shadow-none print:border-gray-300 print:break-inside-avoid ${domain.colorClass}">
@@ -1282,7 +1437,6 @@
                             <div class="p-6 print:p-4 hover:bg-gray-50 transition-colors">
                                 <div class="flex flex-col md:flex-row gap-4 items-start mb-4">
                                     
-                                    <!-- ID & Title -->
                                     <div class="flex-1">
                                         <div class="flex items-center gap-2 mb-1">
                                             <span class="bg-gray-800 text-white text-xs font-bold w-6 h-6 flex items-center justify-center rounded-full">
@@ -1292,7 +1446,6 @@
                                         </div>
                                         <p class="text-sm text-gray-500 mr-8 mb-3">${item.desc}</p>
                                         
-                                        <!-- Indicators List -->
                                         ${item.questions && item.questions.length > 0 ? `
                                         <div class="mb-4">
                                             <p class="text-xs font-bold text-gray-600 mb-1">مؤشرات الأداء:</p>
@@ -1302,13 +1455,11 @@
                                         </div>
                                         ` : ''}
 
-                                        <!-- Sentence Builder -->
                                         <div class="bg-gray-50 p-4 rounded-lg border border-dashed border-gray-300 mr-8 print:bg-transparent print:border-none print:p-0">
                                             ${item.template(item.id)}
                                         </div>
                                     </div>
 
-                                    <!-- Auto Rating Box -->
                                     <div class="flex flex-col items-center gap-1 min-w-[80px]">
                                         <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">التقدير</span>
                                         <div id="rating-${item.id}" class="rating-badge w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg bg-gray-100 text-gray-400 border border-gray-200">
@@ -1317,7 +1468,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Feedback Areas -->
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mr-8 mt-4 print:mt-2">
                                     <div class="flex-1">
                                         <label class="text-xs font-bold mb-1 flex items-center gap-1 text-green-700">
@@ -1353,7 +1503,6 @@
                                         <label class="text-xs font-bold flex items-center gap-1 text-blue-700">
                                             <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> التوصيات الإجرائية (محددة، واقعية، ومزمنة)
                                         </label>
-                                        <!-- New Select for Default Recommendations -->
                                         <select 
                                             class="text-xs border rounded p-1 bg-blue-50 text-blue-800 outline-none focus:ring-1 focus:ring-blue-500 w-full sm:w-auto sm:max-w-[250px]"
                                             onchange="insertRecommendation(this, '${item.id}')"
@@ -1387,14 +1536,10 @@
 
             domainsContainer.innerHTML = domainsHtml;
 
-            // Initialize Icons
             lucide.createIcons();
-            
-            // LOAD DRAFT AFTER RENDER
             loadDraft();
         }
 
-        // Initialize App
         renderApp();
     </script>
 </body>
