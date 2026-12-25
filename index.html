@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14516a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="المرشد الإشرافي">
+<title>المرشد الإشرافي</title>
+<style>
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(lib/plex-arabic-400.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(lib/plex-arabic-500.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(lib/plex-arabic-700.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(lib/plex-latin-400.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(lib/plex-latin-500.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(lib/plex-latin-700.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+/* ألوان التقدير مأخوذة من مفتاح الارتفاعات في الأطالس: من أخضر السهول إلى بني الجبال */
+:root{--ink:#12323f;--sea:#14516a;--sea2:#1d6d8c;--shoal:#dcebf0;--water:#eef5f7;--line:#c3d5db;--mute:#4e6771;--white:#fff;
+--r1:#2f7d4f;--r2:#9cc26a;--r3:#ecd06a;--r4:#e09a50;--r5:#a8432f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--water);color:var(--ink);font:400 16px/1.7 Plex,Tahoma,Arial,sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #f0a63a;outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 18px;border-radius:6px;border:1px solid var(--line);background:#fff;font-weight:500;text-decoration:none}
+.btn:hover{border-color:var(--sea2);background:var(--water)}
+.btn.main{background:var(--sea);border-color:var(--sea);color:#fff}.btn.main:hover{background:var(--ink)}
+.btn.big{min-height:54px;padding:8px 28px;font-size:18px;font-weight:700}
+.btn:disabled{opacity:.55;cursor:wait}
+.link{background:none;border:0;padding:8px 4px;color:var(--sea2);font-weight:500;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.link.del{color:var(--r5)}
+/* الرئيسية */
+.hero{background:var(--sea);color:#fff;position:relative;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;stroke:#fff;fill:none;opacity:.13}
+.hero .wrap{position:relative;padding-top:36px;padding-bottom:36px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+.hero h1{font-size:34px;line-height:1.3}
+.hero p{max-width:46ch;color:#dcebf0}
+.hero .btn.big{background:#fff;color:var(--sea);border-color:#fff}
+.hb{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero .btn.ghost{background:none;color:#fff;border-color:#8db4c2}.hero .btn.ghost:hover{background:var(--ink)}
+.dlg{border:0;border-radius:8px;padding:24px;width:min(520px,92vw);max-height:88vh;overflow:auto;color:var(--ink)}
+.dlg::backdrop{background:rgba(10,35,46,.6)}
+.dlg h2{font-size:22px;margin-bottom:8px}.dlg details{border-top:1px solid var(--line)}
+.dlg summary{cursor:pointer;font-weight:700;font-size:17px;padding:11px 0}
+.dlg ol{margin:0 0 12px;padding-right:24px}.dlg li{margin-bottom:4px}.dlg .btn{margin-top:14px;width:100%}
+.home{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:36px;padding-top:28px;padding-bottom:40px;align-items:start}
+.home h2{font-size:21px;margin-bottom:10px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.bar h2{margin:0;flex:1 0 auto}
+input[type=text],input[type=date],input[type=search],select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid #9fb6be;border-radius:6px;background:#fff}
+textarea{resize:vertical;line-height:1.7;display:block}
+.visits{list-style:none;background:#fff;border:1px solid var(--line);border-radius:8px}
+.visits li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 16px;align-items:center}
+.visits li+li{border-top:1px solid var(--line)}
+.vopen{background:none;border:0;text-align:right;padding:0;display:block;width:100%}
+.vopen b{font-size:18px}.vopen:hover b{text-decoration:underline;text-underline-offset:4px}
+.vopen span{display:block;color:var(--mute);font-size:15px}
+.vact{display:flex;gap:12px}
+.mini{display:flex;gap:2px;margin-top:8px;max-width:300px}
+.mini i{flex:1;height:8px;background:#e1eaed}
+.t1{background:var(--r1)!important;color:#fff}.t2{background:var(--r2)!important;color:var(--ink)}.t3{background:var(--r3)!important;color:var(--ink)}.t4{background:var(--r4)!important;color:var(--ink)}.t5{background:var(--r5)!important;color:#fff}
+.tna{background:repeating-linear-gradient(45deg,#cfdce0 0 3px,#eef3f5 3px 6px)!important;color:var(--mute)}
+.empty{background:#fff;border:1px dashed #9fb6be;border-radius:8px;padding:28px;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:18px}
+.side section+section{margin-top:32px}
+.fu{list-style:none}.fu li{padding:10px 0;border-top:1px solid var(--line)}
+.fu p{font-size:15px;line-height:1.6}.fu .who{font-weight:700}
+.late{color:var(--r5);font-weight:700}
+.fu select,.prev select{min-height:44px;padding:4px 10px;font-size:15px;margin-top:6px;width:auto}
+.need{margin-bottom:10px;font-size:15px}.need div{height:8px;background:var(--r4);margin-top:2px;min-width:6px}
+.small{font-size:14.5px;color:var(--mute)}
+footer{padding:20px 0 40px;color:var(--mute);font-size:14.5px;text-align:center}
+/* شاشة الزيارة */
+.top{background:var(--sea);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:56px}
+.top b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button{background:none;border:1px solid #7fa9b8;border-radius:6px;color:#fff;min-height:44px;padding:4px 14px}
+.saved{font-size:14.5px;color:#dcebf0;white-space:nowrap}
+.steps{background:#fff;border-bottom:1px solid var(--line)}
+.steps ol{list-style:none;margin:0;padding:0 16px;display:flex;max-width:1080px;margin:0 auto}
+.steps li{flex:1}
+.steps button{width:100%;height:100%;min-height:50px;border:0;background:none;border-bottom:4px solid transparent;color:var(--mute);font-weight:500;padding:4px}
+.steps [aria-current]{color:var(--sea);border-color:var(--sea);font-weight:700}
+.strip{position:sticky;top:0;z-index:5;background:var(--water);border-bottom:1px solid var(--line);padding:10px 0}
+.strip .wrap{display:flex;align-items:center;gap:16px}
+.cells{display:flex;gap:9px;flex:1}.cells div{display:flex;gap:2px}
+.cells button{flex:1;min-width:0;height:36px;border:0;background:#cfdfe4;padding:0;font-size:14.5px;font-weight:700}
+.count{white-space:nowrap;font-weight:500;font-size:15px}
+.page{padding-top:26px;padding-bottom:110px}
+.page>h2{font-size:25px;margin-bottom:4px}.page>.lead{color:var(--mute);margin-bottom:20px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.f label{display:block;font-weight:500;margin-bottom:4px}.f.w2{grid-column:span 2}
+.f .err{color:var(--r5);font-weight:500;font-size:15px}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{min-height:44px;min-width:44px;padding:4px 14px;border:1px solid #9fb6be;background:#fff;border-radius:6px}
+.pick [aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:700}
+.panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px}
+.prev{margin-top:22px;border-right:5px solid var(--r3);background:#fff;padding:16px 18px}
+.prev h3{font-size:18px}.prev ul{list-style:none}.prev li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);margin-top:8px}
+.prev li select{flex:none;margin:0}
+.dom{margin-top:30px}.dom>h3{font-size:19px;margin-bottom:8px;color:var(--sea)}
+.item{background:#fff;border:1px solid var(--line);padding:16px 18px;scroll-margin-top:72px}
+.item+.item{border-top:0}
+.item h4{margin:0;font-size:18px}
+.item details{margin:2px 0 10px;color:var(--mute);font-size:15px}.item summary{cursor:pointer;padding:4px 0}
+.item details ul{padding-right:22px}
+.rate{display:flex;gap:4px}
+.rate button{flex:1;min-height:56px;border:1px solid #9fb6be;background:#fff;padding:2px;line-height:1.35;font-size:14.5px;border-radius:4px}
+.rate button b{display:block;font-size:18px}
+.rate button:hover{background:var(--shoal)}
+.rate [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+.rate .na{flex:0 0 84px;color:var(--mute)}
+.say{margin-top:14px;line-height:2.3}
+.say select{width:auto;min-height:36px;padding:0 6px;border:0;border-bottom:2px solid var(--sea2);border-radius:0;background:var(--water);font-weight:700}
+.note{margin-top:12px}.note label{font-weight:500;display:block;margin-bottom:4px}
+.note.s textarea{border-right:5px solid var(--r1)}.note.w textarea{border-right:5px solid var(--r4)}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+/* الدعم والتوصيات */
+.act{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:22px}
+.act>header{display:flex;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}
+.act h3{font-size:19px;flex:1}
+.chip{display:inline-block;min-width:32px;padding:2px 8px;text-align:center;font-weight:700;border-radius:4px}
+.cols{display:grid;grid-template-columns:1fr 1fr}
+.cols>div{padding:16px 18px;min-width:0}.cols>div+div{border-right:1px solid var(--line)}
+.cols h4{margin:0 0 8px;font-size:17px}
+.sug{display:flex;gap:10px;width:100%;text-align:right;background:var(--water);border:1px dashed #8fabb5;border-radius:6px;padding:9px 12px;margin-bottom:8px;line-height:1.6;font-size:15px}
+.sug:hover{background:var(--shoal);border-style:solid}
+.sug::before{content:"+";font-weight:700;font-size:21px;line-height:1.1;color:var(--sea2)}
+.sug b{display:block}
+.card{border:1px solid var(--sea2);border-radius:6px;padding:12px;margin-bottom:10px}
+.card .mf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.card .mf .full{grid-column:1/-1}
+.card label{font-size:14.5px;color:var(--mute);display:block}
+.card .link{margin-top:2px}
+.more summary{cursor:pointer;padding:9px 2px 5px;font-size:15px;color:var(--mute)}
+.nav{position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--line);z-index:6;padding:10px 0}
+.nav .wrap{display:flex;justify-content:space-between;gap:12px}
+/* التقرير */
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.warn{background:#fdf5da;border-right:5px solid var(--r3);padding:10px 16px;margin-bottom:16px}
+.sheetwrap{overflow-x:auto;border:1px solid var(--line);background:#fff}
+.report{background:#fff;color:#12323f;padding:28px;min-width:700px;font-size:14px;line-height:1.65}
+.report h1{font-size:23px;border-bottom:3px solid #14516a;padding-bottom:8px;margin-bottom:12px}
+.report h2{font-size:17px;margin:20px 0 6px;color:#14516a}
+.report table{width:100%;border-collapse:collapse}
+.report th,.report td{border:1px solid #9fb6be;padding:5px 8px;text-align:right;vertical-align:top}
+.report th{background:#dcebf0;font-weight:700}
+.report .info td{width:25%}.report .info b{display:block;font-weight:400;color:#4e6771;font-size:13px}
+.report .c{text-align:center;white-space:nowrap}
+.report .pre{white-space:pre-wrap}
+.report tr,.report .sign,.report h2{break-inside:avoid}.report h2{break-after:avoid}
+.report .stats{margin-top:10px}
+.sign{display:flex;justify-content:space-between;gap:30px;margin-top:36px}
+.sign div{flex:1;text-align:center;border-top:1px solid #4e6771;padding-top:6px;margin-top:40px}
+.pdfbox{position:absolute;right:0;top:0;width:760px;z-index:-1}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:6px;z-index:20;display:flex;gap:16px;align-items:center;width:max-content;max-width:92vw}
+.toast button{background:none;border:0;color:#f6d98c;font-weight:700;text-decoration:underline;min-height:36px}
+@media(max-width:820px){
+ .home{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}.cols>div+div{border-right:0;border-top:1px solid var(--line)}
+}
+@media(max-width:560px){
+ .hero h1{font-size:28px}.hb{width:100%}.hero .btn{width:100%}
+ .grid{grid-template-columns:1fr}.f.w2{grid-column:auto}
+ .steps ol{padding:0 4px}.steps button{font-size:15px}
+ .strip .wrap{gap:8px;flex-wrap:wrap}.cells{gap:4px;flex-basis:100%}.cells div{gap:1px}.cells button{font-size:13px}
+ .item,.panel{padding:14px 12px}.rate{flex-wrap:wrap}.rate button{font-size:13px}.rate .na{flex:1 0 100%;min-height:44px}
+ .visits li{grid-template-columns:1fr}.prev li{flex-direction:column;align-items:stretch}
+ .tools .btn{flex:1 1 45%}
+ .saved{display:none}
+}
+@media print{
+ @page{size:A4;margin:11mm}
+ body{background:#fff}
+ body *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .top,.steps,.nav,.tools,.warn,.page>h2,.page>.lead,.toast{display:none!important}
+ .wrap,.page{padding:0;max-width:none}.sheetwrap{border:0;overflow:visible}.report{min-width:0;padding:0;font-size:12px}
+ thead{display:table-header-group}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>يحتاج هذا الموقع إلى تفعيل JavaScript في المتصفح.</noscript>
+<script>
+// نصوص البنود الأصلية كما كتبها المصمم
+const DOMAINS = [
+ {
+  "title": "الإنجاز المدرسي",
+  "items": [
+   {
+    "id": 1,
+    "name": "التحصيل الدراسي",
+    "desc": "تحصيل الطلبة في الأعمال الصفية وغير الصفية.",
+    "questions": [
+     "هل يكتسب الطلبة المهارات الأساسية والمعارف؟",
+     "هل هناك عدالة في التحصيل بين الطلبة؟"
+    ],
+    "feedback": {
+     "general": {
+      "strong": "حقق جميع الطلبة تحصيلاً دراسياً متميزاً في الأعمال الصفية وغير الصفية، بدليل جودة أدائهم في الأعمال الصفية بالموقف التعليمي ومشاركاتهم الصفية، مما يسهم في تعزيز فهم الطلبة للمفاهيم وتنمية قدرتهم على التحليل والاستنتاج.",
+      "weak": "حقق الطلبة تحصيلاً دراسياً محدوداً في الأعمال الصفية وغير الصفية، بدليل تفاعل عدد قليل من الطلبة في الإجابة على الأسئلة الداعمة للتعلم، مما انعكس على قلة استيعاب الطلبة للمفاهيم الأساسية للدرس."
+     },
+     "geography": {
+      "strong": "حقق الطلبة تحصيلاً دراسياً متميزاً في المهارات الجغرافية، بدليل براعتهم في تحليل الخرائط واستنتاج العلاقات المكانية بدقة، مما يسهم في تعزيز فهمهم للظواهر الطبيعية والبشرية وتوزيعها.",
+      "weak": "حقق الطلبة تحصيلاً دراسياً محدوداً في المهارات الخرائطية، بدليل صعوبة تعامل عدد كبير منهم مع مفتاح الخريطة والإحداثيات، مما انعكس سلباً على قدرتهم على تفسير الظواهر الجغرافية."
+     },
+     "history": {
+      "strong": "أظهر الطلبة استيعاباً متميزاً للمفاهيم التاريخية، بدليل قدرتهم الفائقة على ربط الأحداث وفق تسلسل زمني دقيق، مما يسهم في تنمية مهارات التفكير التاريخي وفهم السياق العام للأحداث.",
+      "weak": "حقق الطلبة استيعاباً محدوداً للسياق التاريخي، بدليل الخلط بين الفترات الزمنية وعدم القدرة على ترتيب الأحداث، مما أثر سلباً على فهمهم للسبب والنتيجة في الدرس."
+     },
+     "citizenship": {
+      "strong": "أظهر الطلبة وعياً وطنياً متميزاً، بدليل ربطهم العميق بين موضوع الدرس والأدوار والمسؤوليات المجتمعية، مما يسهم في ترسيخ قيم المواطنة الصالحة والانتماء.",
+      "weak": "أظهر الطلبة وعياً محدوداً ببعض المفاهيم الوطنية، بدليل ضعف قدرتهم على ربط الحقوق بالواجبات في الموقف التعليمي، مما يتطلب تعزيز ربط الدرس بالواقع المعاش."
+     }
+    },
+    "sentence": [
+     "يكتسب",
+     {
+      "f": "q1",
+      "o": [
+       "الجميع تقريباً",
+       "معظم / أكثر",
+       "أغلب / الأغلبية",
+       "قليل / محدود",
+       "نادر / منعدم"
+      ]
+     },
+     "الطلبة المهارات الأساسية والمعارف في ضوء أهداف الدرس بصورة",
+     {
+      "f": "q2",
+      "o": [
+       "متميزة / كفاءة عالية",
+       "جيدة / فاعلة",
+       "ملائمة / مناسبة",
+       "غير ملائمة / محدودة",
+       "ضعيفة / تحتاج تدخل"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "id": 2,
+    "name": "التقدم الدراسي",
+    "desc": "التقدم الدراسي للطلبة بما فيهم الطلبة ذوي الإعاقة.",
+    "questions": [
+     "هل يتحسن المستوى التحصيلي للطلبة بمرور الوقت؟",
+     "هل يحرز الطلبة تقدماً في الحصة (فردياً وجماعياً)؟"
+    ],
+    "feedback": {
+     "general": {
+      "strong": "أحرز الطلبة تقدماً دراسياً متميزاً أثناء الحصة، بدليل التطور الملحوظ في مستوى إجاباتهم ونقاشاتهم، مما يسهم في تحقيق نواتج التعلم المخطط لها بفاعلية.",
+      "weak": "أحرز الطلبة تقدماً دراسياً محدوداً أثناء الحصة، بدليل تكرار الأخطاء وعدم القدرة على البناء على المعلومات السابقة، مما يستدعي تفعيل التغذية الراجعة البنائية."
+     },
+     "geography": {
+      "strong": "أحرز الطلبة تقدماً متميزاً في فهم العلاقات المكانية، بدليل قدرتهم المتصاعدة على الربط بين الظواهر الطبيعية والبشرية، مما يعكس نمواً في التفكير الجغرافي.",
+      "weak": "أحرز الطلبة تقدماً محدوداً في تطبيق المهارات الجغرافية، بدليل الجمود في مستوى تحليل الصور والخرائط طوال الحصة، مما يتطلب تدريباً عملياً مكثفاً."
+     },
+     "history": {
+      "strong": "أحرز الطلبة تقدماً متميزاً في مهارات النقد التاريخي، بدليل قدرتهم على استنتاج الحقائق من المصادر التاريخية المعروضة، مما ينمي مهارة البحث والاستقصاء.",
+      "weak": "أحرز الطلبة تقدماً محدوداً في فهم التسلسل الزمني، بدليل استمرار الصعوبة في ربط الماضي بالحاضر، مما يتطلب استخدام استراتيجيات مثل خطوط الزمن."
+     },
+     "citizenship": {
+      "strong": "أحرز الطلبة تقدماً متميزاً في مهارات الحوار وإبداء الرأي، بدليل نضج أفكارهم المطروحة حول القضايا الوطنية، مما يعزز مهارات التواصل الفعال.",
+      "weak": "أحرز الطلبة تقدماً محدوداً في المشاركة التفاعلية، بدليل عزوف البعض عن إبداء الرأي في القضايا المطروحة، مما يستدعي تشجيع الحوار المفتوح."
+     }
+    },
+    "sentence": [
+     "يتقدم",
+     {
+      "f": "q1",
+      "o": [
+       "الجميع تقريباً",
+       "معظم / أكثر",
+       "أغلب / الأغلبية",
+       "قليل / محدود",
+       "نادر / منعدم"
+      ]
+     },
+     "الطلبة دراسياً أثناء الحصة بما فيهم ذوي الإعاقة بصورة",
+     {
+      "f": "q2",
+      "o": [
+       "متميزة / كفاءة عالية",
+       "جيدة / فاعلة",
+       "ملائمة / مناسبة",
+       "غير ملائمة / محدودة",
+       "ضعيفة / تحتاج تدخل"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "id": 3,
+    "name": "مهارات التعلم",
+    "desc": "تطبيق مهارات التعلم (الذاتي – التعاوني – الرقمي – التفكير العليا).",
+    "questions": [
+     "هل يطبق الطلبة مهارات التعلم الذاتي والتعاوني؟",
+     "هل يوظف الطلبة المهارات الرقمية؟",
+     "هل يمارس الطلبة التفكير الناقد وحل المشكلات؟"
+    ],
+    "feedback": {
+     "general": {
+      "strong": "طبق الطلبة مهارات التعلم (الذاتي/التعاوني) بكفاءة عالية، بدليل انخراطهم الإيجابي في الأنشطة وتحملهم مسؤولية تعلمهم، مما يسهم في تنمية شخصية المتعلم المستقل.",
+      "weak": "طبق الطلبة مهارات التعلم بصورة محدودة، بدليل الاعتماد الكبير على المعلم في الحصول على المعلومة، مما يحد من فرص تنمية مهارات البحث والاستكشاف."
+     },
+     "geography": {
+      "strong": "وظف الطلبة مهارات الاستقصاء الجغرافي ببراعة، بدليل قدرتهم على جمع البيانات وتصنيفها من مصادر متنوعة، مما يعزز مهارات البحث العلمي.",
+      "weak": "وظف الطلبة مهارات البحث الجغرافي بصورة محدودة، بدليل صعوبة استخراج المعلومات من الأشكال البيانية والجداول، مما يتطلب تكثيف الأنشطة الإثرائية."
+     },
+     "history": {
+      "strong": "مارس الطلبة التفكير الناقد بكفاءة عالية، بدليل قدرتهم على فحص الروايات التاريخية والمقارنة بينها، مما ينمي مهارة إصدار الأحكام الموضوعية.",
+      "weak": "مارس الطلبة التفكير التاريخي بصورة محدودة، بدليل الاكتفاء بسرد الأحداث دون تحليل أسبابها ونتائجها، مما يقلل من عمق التعلم."
+     },
+     "citizenship": {
+      "strong": "طبق الطلبة مهارات حل المشكلات بفاعلية، بدليل اقتراحهم حلولاً مبتكرة لقضايا مجتمعية ووطنية، مما يعزز دورهم كأفراد فاعلين في المجتمع.",
+      "weak": "طبق الطلبة مهارات العمل الجماعي بصورة محدودة، بدليل ضعف التنسيق بينهم في إنجاز المهام الوطنية، مما يتطلب تعزيز روح الفريق."
+     }
+    },
+    "sentence": [
+     "يطبق",
+     {
+      "f": "q1",
+      "o": [
+       "الجميع تقريباً",
+       "معظم / أكثر",
+       "أغلب / الأغلبية",
+       "قليل / محدود",
+       "نادر / منعدم"
+      ]
+     },
+     "الطلبة مهارات التعلم والتفكير العليا بمستوى",
+     {
+      "f": "q2",
+      "o": [
+       "متميزة / كفاءة عالية",
+       "جيدة / فاعلة",
+       "ملائمة / مناسبة",
+       "غير ملائمة / محدودة",
+       "ضعيفة / تحتاج تدخل"
+      ]
+     },
+     "."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "النمو الشخصي",
+  "items": [
+   {
+    "id": 4,
+    "name": "القيم والسلوك",
+    "desc": "تمسك الطلبة بالهوية العمانية والقيم الإنسانية.",
+    "questions": [
+     "هل يعتز الطلبة بالهوية العمانية والانتماء؟",
+     "هل يدرك الطلبة حقوقهم وواجباتهم؟",
+     "هل يلتزم الطلبة بالقيم الإنسانية المشتركة؟"
+    ],
+    "feedback": {
+     "general": {
+      "strong": "التزم الطلبة بالقيم والسلوكيات الحميدة بصورة متميزة، بدليل احترامهم للمعلم والزملاء والنظام الصفي، مما يسهم في توفير بيئة تعليمية آمنة ومحفزة.",
+      "weak": "أظهر الطلبة التزاماً محدوداً ببعض القيم الصفية، بدليل وجود سلوكيات مشتتة للانتباه، مما أثر سلباً على سير الحصة ويتطلب تفعيل لائحة شؤون الطلبة."
+     },
+     "geography": {
+      "strong": "أظهر الطلبة تقديراً عالياً للموارد البيئية العمانية، بدليل تفاعلهم مع مواضيع الاستدامة والحفاظ على البيئة، مما يعزز الوعي البيئي الوطني.",
+      "weak": "أظهر الطلبة وعياً بيئياً محدوداً، بدليل ضعف الربط بين السلوك الشخصي والمحافظة على الموارد الطبيعية، مما يستدعي تعزيز القيم البيئية."
+     },
+     "history": {
+      "strong": "عبر الطلبة عن اعتزازهم العميق بالتاريخ العماني، بدليل استشهادهم بشخصيات وأحداث تاريخية ملهمة، مما يرسخ الهوية الوطنية والانتماء.",
+      "weak": "أظهر الطلبة ارتباطاً محدوداً بالقيم المستخلصة من التاريخ، بدليل ضعف استلهام العبر من الأحداث التاريخية، مما يتطلب ربط الماضي بالحاضر."
+     },
+     "citizenship": {
+      "strong": "تمثل الطلبة قيم المواطنة بفاعلية، بدليل وعيهم بحقوقهم وواجباتهم تجاه الوطن، مما يسهم في بناء جيل واعٍ بمسؤولياته.",
+      "weak": "أظهر الطلبة تمثلاً محدوداً لبعض قيم المواطنة، بدليل ضعف الوعي ببعض المنجزات الوطنية، مما يتطلب تعزيز الثقافة الوطنية."
+     }
+    },
+    "sentence": [
+     "يلتزم",
+     {
+      "f": "q1",
+      "o": [
+       "الجميع تقريباً",
+       "معظم / أكثر",
+       "أغلب / الأغلبية",
+       "قليل / محدود",
+       "نادر / منعدم"
+      ]
+     },
+     "الطلبة بالقيم الإنسانية والهوية العمانية ويراعون ذلك بمستوى",
+     {
+      "f": "q2",
+      "o": [
+       "متميزة / كفاءة عالية",
+       "جيدة / فاعلة",
+       "ملائمة / مناسبة",
+       "غير ملائمة / محدودة",
+       "ضعيفة / تحتاج تدخل"
+      ]
+     },
+     "."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "مناخ المدرسة وبيئة التعلم",
+  "items": [
+   {
+    "id": 5,
+    "name": "جودة بيئة التعلم",
+    "desc": "متابعة جوانب الأمن والسلامة والنظافة في بيئة التعلم.",
+    "questions": [
+     "هل يتابع المعلم جوانب الأمن والسلامة؟",
+     "هل يهتم المعلم بنظافة بيئة التعلم؟"
+    ],
+    "feedback": {
+     "general": {
+      "strong": "هيأ المعلم بيئة تعلم جاذبة ومتميزة، بدليل تنوع الوسائل التعليمية وتنظيم المقاعد بصورة تخدم التعلم، مما حفز الطلبة على المشاركة الفاعلة.",
+      "weak": "هيأ المعلم بيئة تعلم محدودة الجاذبية، بدليل خلو الغرفة الصفية من المثيرات التعليمية الداعمة، مما قلل من دافعية الطلبة نحو التعلم."
+     },
+     "geography": {
+      "strong": "وظف المعلم البيئة الصفية بكفاءة عالية، بدليل عرض الخرائط والمصورات الجغرافية التي تخدم الدرس، مما سهل على الطلبة تصور الظواهر المكانية.",
+      "weak": "وظف المعلم البيئة الصفية بصورة غير ملائمة، بدليل غياب الوسائل والخرائط التوضيحية الضرورية للدرس، مما صعب استيعاب المفاهيم الجغرافية."
+     },
+     "history": {
+      "strong": "أثرى المعلم بيئة التعلم بمصادر تاريخية متنوعة، بدليل وجود لوحات زمنية وصور توثيقية، مما ساعد الطلبة على معايشة الحدث التاريخي.",
+      "weak": "أعد المعلم بيئة صفية تفتقر للبعد التاريخي، بدليل عدم توظيف الجدران لعرض ما يخدم الحقبة الزمنية للدرس، مما قلل من أثر التعلم."
+     },
+     "citizenship": {
+      "strong": "عزز المعلم قيم الانتماء من خلال البيئة الصفية، بدليل إبراز الرموز الوطنية والشعارات المحفزة، مما ساهم في تعميق الشعور بالهوية.",
+      "weak": "أعد المعلم بيئة صفية محدودة التأثير القيمي، بدليل غياب اللوحات الإرشادية التي تعزز السلوك الإيجابي والمواطنة."
+     }
+    },
+    "sentence": [
+     "يتابع المعلم جوانب الأمن والسلامة والنظافة بصورة",
+     {
+      "f": "q1",
+      "o": [
+       "متميزة / كفاءة عالية",
+       "جيدة / فاعلة",
+       "ملائمة / مناسبة",
+       "غير ملائمة / محدودة",
+       "ضعيفة / تحتاج تدخل"
+      ]
+     },
+     "."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "التدريس والتقويم",
+  "items": [
+   {
+    "id": 6,
+    "name": "تخطيط المنهاج الدراسي",
+    "desc": "تخطيط المناهج الدراسي لتحقيق نواتج التعلم.",
+    "questions": [
+     "هل يتوافق التخطيط مع الخطة الفصلية؟",
+     "هل تتنوع الأهداف واستراتيجيات التدريس والتقويم؟"
+    ],
+    "feedback": {
+     "general": {
+      "strong": "خطط المعلم للدرس بكفاءة عالية، بدليل الترابط المنطقي بين الأهداف والأنشطة والتقويم، مما ضمن انسيابية الحصة وتحقيق نواتج التعلم.",
+      "weak": "خطط المعلم للدرس بصورة محدودة الفاعلية، بدليل العشوائية في تسلسل عناصر الدرس، مما أدى إلى تشتت انتباه الطلبة وعدم تحقيق جميع الأهداف."
+     },
+     "geography": {
+      "strong": "أعد المعلم تخطيطاً متميزاً يراعي طبيعة المادة، بدليل دمج الجانب النظري بالتطبيقي (الخرائط)، مما ساهم في تحقيق أهداف الدرس المهارية والمعرفية.",
+      "weak": "أعد المعلم تخطيطاً يفتقر للجانب التطبيقي، بدليل إغفال الأنشطة المهارية الخاصة بالخريطة، مما حد من اكتساب الطلبة للمهارات الجغرافية."
+     },
+     "history": {
+      "strong": "صمم المعلم تخطيطاً فاعلاً يربط الأحداث زمنياً ومكانياً، بدليل وضوح التسلسل التاريخي في كراسة التحضير، مما سهل على الطلبة فهم السياق العام.",
+      "weak": "صمم المعلم تخطيطاً محدود الترابط، بدليل عدم وضوح العلاقة بين الأسباب والنتائج في عرض الدرس، مما أثر على فهم الطلبة للأحداث."
+     },
+     "citizenship": {
+      "strong": "بنى المعلم تخطيطاً متكاملاً يتضمن قيماً وسلوكيات، بدليل تنوع الأنشطة الوجدانية والمعرفية، مما ساهم في تحقيق أهداف التربية الوطنية.",
+      "weak": "بنى المعلم تخطيطاً يركز على الجانب المعرفي فقط، بدليل خلوه من الأنشطة التي تعزز القيم والمواطنة، مما قلل من الأثر الوجداني للدرس."
+     }
+    },
+    "sentence": [
+     "يخطط المعلم لجميع دروسه متسلسلاً ومحققاً لنواتج التعلم بصورة",
+     {
+      "f": "q1",
+      "o": [
+       "متميزة / كفاءة عالية",
+       "جيدة / فاعلة",
+       "ملائمة / مناسبة",
+       "غير ملائمة / محدودة",
+       "ضعيفة / تحتاج تدخل"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "id": 7,
+    "name": "إدارة الصف",
+    "desc": "فاعلية الإدارة الصفية (إدارة الزمن، السلوك، الدافعية).",
+    "questions": [
+     "هل يدير المعلم زمن التعلم بفاعلية؟",
+     "هل يدير المعلم سلوك الطلبة بتمكن؟",
+     "هل يثير المعلم دافعية الطلبة للتعلم؟"
+    ],
+    "feedback": {
+     "general": {
+      "strong": "أدار المعلم الصف بكفاءة عالية وفاعلية متميزة، عززت من انضباط جميع الطلبة وتفاعلهم الإيجابي داخل الحصة، وذلك من خلال وضوح التعليمات والتنظيم الجيد للوقت.",
+      "weak": "أظهر المعلم فاعلية محدودة في الإدارة الصفية، وظهر ذلك في انضباط عدد قليل من الطلبة، ويُستدل على ذلك من عدم وضوح التعليمات وضعف متابعة السلوك، مما أثر سلباً في سير الحصة."
+     },
+     "geography": {
+      "strong": "أدار المعلم الأنشطة العملية بكفاءة، بدليل توجيه الطلبة بفاعلية أثناء استخدام الخرائط والأدوات، مما ضمن استثمار وقت الحصة في التطبيق العملي.",
+      "weak": "أدار المعلم الأنشطة العملية بصورة غير ملائمة، بدليل ضياع وقت الحصة في توزيع الأدوات والخرائط، مما قلل من فرص التدريب الفعلي للطلبة."
+     },
+     "history": {
+      "strong": "قاد المعلم النقاشات التاريخية باقتدار، بدليل توزيع أدوار الحديث بين الطلبة بمهارة، مما أثرى الحوار وعزز الفهم العميق للأحداث.",
+      "weak": "أدار المعلم النقاشات بصورة محدودة، بدليل سيطرة عدد قليل من الطلبة على الحوار، مما أدى إلى عزوف بقية الطلبة عن المشاركة."
+     },
+     "citizenship": {
+      "strong": "وفر المعلم بيئة صفية ديمقراطية متميزة، بدليل إتاحة الفرصة للجميع للتعبير عن آرائهم باحترام، مما عزز قيم الحوار وتقبل الرأي الآخر.",
+      "weak": "أدار المعلم الحوار الصفي بفاعلية محدودة، بدليل مقاطعة الطلبة لبعضهم البعض، مما أثر سلباً على غرس آداب الحوار والمناقشة."
+     }
+    },
+    "sentence": [
+     "يدير المعلم زمن التعلم وسلوك طلبته ويثير دافعيتهم بصورة",
+     {
+      "f": "q1",
+      "o": [
+       "متميزة / كفاءة عالية",
+       "جيدة / فاعلة",
+       "ملائمة / مناسبة",
+       "غير ملائمة / محدودة",
+       "ضعيفة / تحتاج تدخل"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "id": 8,
+    "name": "فاعلية التدريس",
+    "desc": "توظيف استراتيجيات تدريس الفعالة.",
+    "questions": [
+     "هل يوظف المعلم استراتيجيات تدريس فعالة؟",
+     "هل يستفيد جميع الطلبة من الاستراتيجيات في تعميق تعلمهم؟"
+    ],
+    "feedback": {
+     "general": {
+      "strong": "وظف المعلم استراتيجيات تدريس نشطة ومتنوعة بفاعلية، بدليل تفاعل الطلبة الإيجابي وقدرتهم على بناء المعرفة بأنفسهم، مما ساهم في تحقيق تعلم ذي معنى.",
+      "weak": "وظف المعلم استراتيجيات تدريس تقليدية (التلقين) بصورة كبيرة، بدليل سلبية الطلبة وتلقيهم للمعلومات دون تفاعل، مما حد من تنمية مهارات التفكير لديهم."
+     },
+     "geography": {
+      "strong": "استخدم المعلم استراتيجيات (حل المشكلات/الاستقصاء) ببراعة، بدليل قدرة الطلبة على اقتراح حلول لقضايا بيئية وجغرافية، مما عمق فهمهم للمادة.",
+      "weak": "استخدم المعلم طرق تدريس سردية في مواضيع تطبيقية، بدليل شرح الظواهر الجغرافية نظرياً دون تمثيل أو نمذجة، مما صعب الفهم على الطلبة."
+     },
+     "history": {
+      "strong": "طبق المعلم استراتيجية (لعب الأدوار/سرد القصص) بتميز، بدليل معايشة الطلبة للأحداث التاريخية وتفاعلهم الوجداني معها، مما جعل التاريخ أكثر حيوية.",
+      "weak": "اعتمد المعلم على السرد الجاف للأحداث، بدليل ملل الطلبة وعدم قدرتهم على تخيل المواقف التاريخية، مما قلل من جاذبية المادة."
+     },
+     "citizenship": {
+      "strong": "نفذ المعلم استراتيجيات (المناظرة/العصف الذهني) بكفاءة، بدليل توليد الطلبة لأفكار إبداعية لخدمة الوطن، مما عزز مهارات التفكير الإبداعي.",
+      "weak": "نفذ المعلم الأنشطة بصورة نمطية، بدليل تكرار الأفكار المطروحة وعدم تجديدها، مما حد من تنمية الوعي بالقضايا المعاصرة."
+     }
+    },
+    "sentence": [
+     "يوظف المعلم استراتيجيات تدريس فعالة لتعميق التعلم بمستوى",
+     {
+      "f": "q1",
+      "o": [
+       "متميز",
+       "ملائم",
+       "محدود",
+       "نادر"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "id": 9,
+    "name": "تفعيل المصادر والموارد",
+    "desc": "التقنيات الرقمية، المختبرات، الذكاء الاصطناعي.",
+    "questions": [
+     "هل يفعل المعلم المنصات والسبورات التفاعلية؟",
+     "هل يستخدم المختبرات ومصادر التعلم والذكاء الاصطناعي؟"
+    ],
+    "feedback": {
+     "general": {
+      "strong": "فعل المعلم التقنيات ومصادر التعلم بتميز، بدليل دمجها السلس في الموقف التعليمي واستفادة الطلبة منها، مما ساهم في إثراء الخبرات التعليمية.",
+      "weak": "فعل المعلم المصادر التعليمية بصورة محدودة، بدليل عدم استخدام التقنيات المتاحة رغم أهميتها للدرس، مما فوت فرصاً لتعميق الفهم."
+     },
+     "geography": {
+      "strong": "وظف المعلم (نظم المعلومات الجغرافية/جوجل إيرث) بكفاءة عالية، بدليل قدرة الطلبة على مشاهدة الظواهر من أبعاد مختلفة، مما قرب المفاهيم المجردة.",
+      "weak": "وظف المعلم التقنيات الجغرافية بصورة غير ملائمة، بدليل الاكتفاء بالوصف اللفظي لظواهر يمكن عرضها تقنياً، مما قلل من وضوح الصورة الذهنية."
+     },
+     "history": {
+      "strong": "استثمر المعلم المصادر الرقمية (وثائق/أفلام) بفاعلية، بدليل تحليل الطلبة للمحتوى المرئي واستنتاج المعلومات، مما عزز مصداقية الحدث التاريخي.",
+      "weak": "استثمر المعلم المصادر التاريخية بصورة محدودة، بدليل الاعتماد الكلي على الكتاب المدرسي، مما حد من تنمية مهارات البحث والتحليل."
+     },
+     "citizenship": {
+      "strong": "استخدم المعلم المنصات الرقمية للاطلاع على المبادرات الوطنية، بدليل ربط الطلبة للدرس بالمشاريع القائمة، مما عزز وعيهم بجهود الدولة.",
+      "weak": "استخدم المعلم المصادر الخارجية بصورة نادرة، بدليل ضعف ربط المادة بالأحداث الجارية والمستجدات الوطنية."
+     }
+    },
+    "sentence": [
+     "يفعل المعلم التقنيات والمصادر بحيث يستفيد منها",
+     {
+      "f": "q1",
+      "o": [
+       "الجميع تقريباً",
+       "معظم / أكثر",
+       "أغلب / الأغلبية",
+       "قليل / محدود",
+       "نادر / منعدم"
+      ]
+     },
+     "الطلبة في تعميق تعلمهم بمستوى",
+     {
+      "f": "q2",
+      "o": [
+       "متميزة / كفاءة عالية",
+       "جيدة / فاعلة",
+       "ملائمة / مناسبة",
+       "غير ملائمة / محدودة",
+       "ضعيفة / تحتاج تدخل"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "id": 10,
+    "name": "التقويم ومساندة التقدم",
+    "desc": "توظيف أساليب تقويم متنوعة ومراعاة التمايز.",
+    "questions": [
+     "هل تراعي أساليب التقويم التمايز بين الطلبة؟",
+     "هل تستند التقييمات إلى المعايير المعتمدة؟",
+     "هل يوظف المعلم نتائج التقويم في دعم التعلم؟"
+    ],
+    "feedback": {
+     "general": {
+      "strong": "استخدم المعلم أساليب تقويم متنوعة وشاملة بتميز، بدليل مراعاتها للفروق الفردية وقياسها لمستويات معرفية مختلفة، مما ساعد في تقديم دعم مناسب لكل طالب.",
+      "weak": "استخدم المعلم أساليب تقويم محدودة التنوع، بدليل تركيزها على الأسئلة التذكرية وإهمال المهارات العليا، مما أعاق الكشف عن الفهم الحقيقي للطلبة."
+     },
+     "geography": {
+      "strong": "قوم المعلم المهارات العملية بدقة عالية، بدليل متابعته لأداء الطلبة في الرسم والقياس على الخرائط، مما ضمن إتقانهم للمهارات الجغرافية.",
+      "weak": "قوم المعلم الجانب العملي بصورة شكلية، بدليل عدم تصحيح الأخطاء التي وقع فيها الطلبة أثناء التطبيق، مما أدى لثبات المفاهيم الخاطئة."
+     },
+     "history": {
+      "strong": "طرح المعلم أسئلة تقويمية مثيرة للتفكير، بدليل قدرة الطلبة على التعليل والمقارنة واستخلاص العبر، مما دل على عمق الفهم التاريخي.",
+      "weak": "طرح المعلم أسئلة سطحية مباشرة، بدليل إجابات الطلبة المقتضبة التي لا تعكس فهماً للروابط التاريخية، مما يتطلب رفع مستوى الأسئلة."
+     },
+     "citizenship": {
+      "strong": "قوم المعلم الجانب القيمي بفاعلية، بدليل ملاحظة سلوكيات الطلبة ومواقفهم أثناء النقاش، مما ساعد في تعديل وتوجيه القيم والاتجاهات.",
+      "weak": "ركز المعلم في التقويم على الجانب المعرفي فقط، بدليل إغفال قياس مدى تمثل الطلبة للقيم الوطنية، مما يتطلب أدوات تقويم وجدانية."
+     }
+    },
+    "sentence": [
+     "يوظف أساليب تقويم تراعي التمايز بين",
+     {
+      "f": "q1",
+      "o": [
+       "الجميع تقريباً",
+       "معظم / أكثر",
+       "أغلب / الأغلبية",
+       "قليل / محدود",
+       "نادر / منعدم"
+      ]
+     },
+     "الطلبة بمستوى",
+     {
+      "f": "q2",
+      "o": [
+       "متميزة / كفاءة عالية",
+       "جيدة / فاعلة",
+       "ملائمة / مناسبة",
+       "غير ملائمة / محدودة",
+       "ضعيفة / تحتاج تدخل"
+      ]
+     },
+     "."
+    ]
+   }
+  ]
+ },
+ {
+  "title": "القيادة والإدارة والحوكمة",
+  "items": [
+   {
+    "id": 11,
+    "name": "قيادة التغيير",
+    "desc": "توظيف التقويم الذاتي والتطوير المهني في تحسين الأداء.",
+    "questions": [
+     "هل يجري المعلم تقويماً ذاتياً لأدائه؟",
+     "هل يوظف التطوير المهني في تحسين الأداء؟"
+    ],
+    "feedback": {
+     "general": {
+      "strong": "يحرص المعلم على تطوير قدراته المهنية بتميز، بدليل اطلاعه المستمر على المستجدات التربوية وتطبيقها في الموقف الصفي، مما انعكس إيجاباً على أداء الطلبة.",
+      "weak": "يظهر المعلم اهتماماً محدوداً بالتطوير المهني، بدليل استمراره في استخدام ممارسات تقليدية، مما يتطلب تفعيل خطة إنماء مهني ذاتي."
+     },
+     "geography": {
+      "strong": "يواكب المعلم التقنيات الجغرافية الحديثة بفاعلية، بدليل تمكنه من استخدام البرمجيات المتخصصة في الشرح، مما أضفى طابعاً احترافياً على الحصة.",
+      "weak": "يفتقر المعلم لمهارات استخدام التقنيات الجغرافية، بدليل صعوبة تعامله مع التطبيقات الرقمية، مما يستدعي الالتحاق بورش تدريبية متخصصة."
+     },
+     "history": {
+      "strong": "يطلع المعلم على الدراسات التاريخية الحديثة باستمرار، بدليل إثرائه للمحتوى بمعلومات موثقة وجديدة، مما زاد من ثقة الطلبة بمادته العلمية.",
+      "weak": "يعتمد المعلم على معلوماته القديمة فقط، بدليل عدم مواكبته للاكتشافات أو التفسيرات التاريخية الجديدة، مما يتطلب تحديث ثقافته التاريخية."
+     },
+     "citizenship": {
+      "strong": "يتابع المعلم المستجدات الوطنية بدقة، بدليل دمج الأحداث الجارية في نسيج الدرس بذكاء، مما جعل المادة مواكبة للواقع.",
+      "weak": "ينفصل المعلم عن الواقع في طرحه، بدليل تدريس المفاهيم الوطنية بصورة نظرية بحتة، مما يتطلب متابعة أكبر للشأن العام."
+     }
+    },
+    "sentence": [
+     "يوظف تقويمه الذاتي في تحسين تعلم",
+     {
+      "f": "q1",
+      "o": [
+       "الجميع تقريباً",
+       "معظم / أكثر",
+       "أغلب / الأغلبية",
+       "قليل / محدود",
+       "نادر / منعدم"
+      ]
+     },
+     "الطلبة بمستوى",
+     {
+      "f": "q2",
+      "o": [
+       "متميزة / كفاءة عالية",
+       "جيدة / فاعلة",
+       "ملائمة / مناسبة",
+       "غير ملائمة / محدودة",
+       "ضعيفة / تحتاج تدخل"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "id": 12,
+    "name": "الحوكمة",
+    "desc": "تطبيق السياسات والأنظمة واللوائح المنظمة للعمل.",
+    "questions": [
+     "هل يطبق المعلم السياسات والأنظمة واللوائح المنظمة للعمل؟"
+    ],
+    "feedback": {
+     "general": {
+      "strong": "التزم المعلم باللوائح والأنظمة المدرسية بتميز، بدليل انضباطه في المواعيد وإنجاز المهام الموكلة إليه بدقة، مما يجعله قدوة حسنة للطلبة.",
+      "weak": "أظهر المعلم التزاماً محدوداً ببعض اللوائح، بدليل التأخر في دخول الحصة أو عدم استيفاء سجلات التقويم، مما يتطلب مزيداً من الانضباط الإداري."
+     }
+    },
+    "sentence": [
+     "يطبق السياسات واللوائح بصورة",
+     {
+      "f": "q1",
+      "o": [
+       "فعالة",
+       "فاعلة",
+       "مناسبة",
+       "محدودة",
+       "نادرة"
+      ]
+     },
+     "."
+    ]
+   },
+   {
+    "id": 13,
+    "name": "المبادرات التربوية",
+    "desc": "تنفيذ مبادرات وأنشطة تربوية في المجتمع المدرسي.",
+    "questions": [
+     "هل يقدم المعلم مبادرات تربوية ذات أثر؟",
+     "هل يتفاعل إيجابياً مع الأنشطة التربوية والمجتمع المحلي؟"
+    ],
+    "feedback": {
+     "general": {
+      "strong": "قدم المعلم مبادرات تربوية فاعلة، بدليل الأثر الإيجابي الملموس لهذه الأنشطة على سلوك الطلبة وتحصيلهم، مما يعكس دوره الريادي في المدرسة.",
+      "weak": "ساهم المعلم بمبادرات محدودة الأثر، بدليل ضعف تفاعل المجتمع المدرسي معها، مما يتطلب دراسة الاحتياجات الفعلية قبل طرح المبادرة."
+     },
+     "geography": {
+      "strong": "نفذ المعلم مبادرة بيئية متميزة، بدليل مشاركة الطلبة في حملات التشجير أو التوعية، مما عزز المسؤولية المجتمعية تجاه البيئة.",
+      "weak": "يفتقر المعلم للمبادرات المرتبطة بالمجال الجغرافي، بدليل غياب الأنشطة اللاصفية التي تخدم المادة، مما يستدعي تفعيل النادي الجغرافي."
+     },
+     "history": {
+      "strong": "أحيا المعلم المناسبات الوطنية بأسلوب مبتكر، بدليل تنظيم معرض تراثي أو ندوة تاريخية، مما عمق ارتباط الطلبة بتاريخهم.",
+      "weak": "تفاعل المعلم مع المناسبات الوطنية بصورة تقليدية، بدليل عدم التجديد في طرق الاحتفاء، مما يتطلب ابتكار أفكار تعزز الهوية."
+     },
+     "citizenship": {
+      "strong": "قاد المعلم حملة تطوعية ناجحة، بدليل انخراط الطلبة في خدمة المجتمع المحلي، مما ترجم قيم المواطنة إلى سلوك عملي.",
+      "weak": "اقتصر دور المعلم على الجانب النظري، بدليل غياب المبادرات التي تربط المدرسة بالمجتمع، مما يتطلب تفعيل الشراكة المجتمعية."
+     }
+    },
+    "sentence": [
+     "يقدم مبادرات",
+     {
+      "f": "q1",
+      "o": [
+       "فعالة",
+       "فاعلة",
+       "ملائمة",
+       "محدودة",
+       "نادرة"
+      ]
+     },
+     "ويتفاعل إيجابياً في",
+     {
+      "f": "q2",
+      "o": [
+       "الجميع تقريباً",
+       "معظم / أكثر",
+       "أغلب / الأغلبية",
+       "قليل / محدود",
+       "نادر / منعدم"
+      ]
+     },
+     "الأنشطة التربوية."
+    ]
+   }
+  ]
+ }
+];
+
+// بنك الدعم والتوصيات. يمكن التعديل عليه بحرية.
+// s = دعم يقدمه المعلم الأول: [النوع، الوصف]
+// r = توصية للمعلم: [الإجراء، عدد الأيام حتى الموعد، دليل التنفيذ]
+const SUPPORT_TYPES = ["تغذية راجعة فردية","توجيه أثناء الحصة","درس توضيحي","تدريس مشترك","تخطيط مشترك","زيارة تبادلية","ورشة تدريبية","قراءة موجهة","توفير مصادر","دعم تقني","حلقة نقاش","متابعة دورية","أخرى"];
+const BANK = {
+ 0:{s:[["تغذية راجعة فردية","جلسة فردية بعد الحصة لمناقشة جوانب الإجادة والتطوير والاتفاق على الخطوات التالية."],
+       ["ورشة تدريبية","ورشة لمعلمي المادة في أكثر جوانب التطوير تكرارًا في الزيارات."],
+       ["حلقة نقاش","لقاء مع معلمي المادة لتبادل الممارسات الناجحة وأثرها في تعلم الطلبة."],
+       ["متابعة دورية","زيارة متابعة قصيرة للوقوف على أثر الدعم المقدم."]],
+    r:[["إعداد خطة إنماء مهني قصيرة تتضمن هدفين قابلين للقياس.",14,"خطة مكتوبة معتمدة من المعلم الأول"],
+       ["تنفيذ درس تطبيقي يحضره معلمو المادة وتعقبه مناقشة.",30,"تحضير الدرس ومحضر المناقشة"]]},
+ 1:{s:[["تغذية راجعة فردية","تحليل عينة من أعمال الطلبة مع المعلم وتحديد المهارات التي لم تُتقن."],
+       ["تخطيط مشترك","بناء خطة علاجية قصيرة للطلبة ذوي التحصيل المنخفض."],
+       ["توفير مصادر","تزويد المعلم بأوراق عمل متدرجة المستوى للمهارات الأساسية في الوحدة."]],
+    r:[["تطبيق اختبار تشخيصي قصير وتصنيف الطلبة إلى مجموعات بحسب مستوى الإتقان.",10,"كشف التصنيف ونتائج الاختبار"],
+       ["تنفيذ خطة علاجية للمهارات غير المتقنة وقياس أثرها.",30,"مقارنة نتائج قبلية وبعدية"],
+       ["تخصيص الدقائق الخمس الأخيرة من الحصة للتحقق من إتقان الهدف الأساسي.",14,"نماذج من بطاقات الخروج"]]},
+ 2:{s:[["توجيه أثناء الحصة","توجيه المعلم إلى التحقق من فهم الطلبة قبل الانتقال إلى الهدف التالي."],
+       ["تخطيط مشترك","إعداد سجل بسيط لمتابعة تقدم الطلبة، بمن فيهم ذوو الإعاقة."],
+       ["درس توضيحي","نمذجة تقديم تغذية راجعة تبني على إجابة الطالب وتطورها."]],
+    r:[["متابعة تقدم الطلبة في سجل محدّث كل أسبوع.",14,"سجل المتابعة"],
+       ["تقديم مهام متدرجة الصعوبة تراعي سرعة تقدم الطلبة.",14,"نماذج المهام في التحضير"],
+       ["مواءمة نشاط واحد على الأقل في كل درس للطلبة ذوي الإعاقة أو صعوبات التعلم.",21,"التحضير ونماذج من أعمال الطلبة"]]},
+ 3:{s:[["ورشة تدريبية","ورشة في استراتيجيات تنمية التفكير الناقد وحل المشكلات."],
+       ["درس توضيحي","نمذجة نشاط تعاوني بأدوار محددة لكل طالب في المجموعة."],
+       ["زيارة تبادلية","تنسيق زيارة لمعلم متميز في تفعيل التعلم الذاتي والتعاوني."]],
+    r:[["تضمين كل درس سؤالًا أو مهمة تستدعي التحليل أو المقارنة أو إصدار الحكم.",14,"أسئلة التفكير العليا في التحضير"],
+       ["تنفيذ نشاط تعاوني أسبوعي بأدوار واضحة ومخرج محدد.",21,"مخرجات المجموعات"],
+       ["تكليف الطلبة بمهمة بحث رقمية قصيرة مع توثيق المصدر.",30,"نماذج من أعمال الطلبة"]]},
+ 4:{s:[["تغذية راجعة فردية","مناقشة المواقف الصفية التي ظهرت في الحصة وبدائل التعامل معها."],
+       ["تخطيط مشترك","صياغة ميثاق صفي يشارك الطلبة في وضعه."],
+       ["توفير مصادر","تزويد المعلم بأنشطة قصيرة تعزز الهوية العمانية والقيم الإنسانية."]],
+    r:[["إعداد ميثاق صفي مع الطلبة وتفعيله في الحصص.",10,"الميثاق معروضًا في الصف"],
+       ["ربط كل درس بقيمة أو سلوك يلتزم به الطلبة عمليًا.",14,"الهدف الوجداني في التحضير"],
+       ["تعزيز السلوك الإيجابي بأسلوب ثابت ومعلن للطلبة.",14,"سجل التعزيز"]]},
+ 5:{s:[["توجيه أثناء الحصة","توجيه المعلم إلى إعادة تنظيم المقاعد بما يخدم النشاط ويؤمّن الحركة."],
+       ["توفير مصادر","تزويد الصف بوسائل ولوحات تعليمية مرتبطة بالوحدة."],
+       ["تغذية راجعة فردية","مراجعة قائمة تحقق للأمن والسلامة والنظافة في بيئة التعلم."]],
+    r:[["تخصيص ركن تعليمي للمادة يحدّث مع كل وحدة.",21,"صور الركن"],
+       ["بدء الحصة بتفقد سريع للنظافة والسلامة وترتيب المقاعد.",7,"ملاحظة مباشرة في زيارة المتابعة"]]},
+ 6:{s:[["تخطيط مشترك","إعداد خطة درس كاملة مع المعلم تترابط فيها الأهداف والأنشطة والتقويم."],
+       ["توفير مصادر","تزويد المعلم بنموذج تحضير متميز وقائمة أفعال سلوكية للأهداف."],
+       ["متابعة دورية","مراجعة تحضير درسين قادمين وتقديم ملاحظات قبل التنفيذ."]],
+    r:[["صياغة أهداف قابلة للقياس وربط كل هدف بنشاط وأداة تقويم.",10,"تحضير ثلاثة دروس متتالية"],
+       ["توزيع زمن الحصة على مراحل الدرس في التحضير والالتزام به.",10,"التوزيع الزمني في التحضير"],
+       ["مراجعة توافق التحضير مع الخطة الفصلية ومعالجة الفارق إن وجد.",14,"الخطة الفصلية محدّثة"]]},
+ 7:{s:[["توجيه أثناء الحصة","تنبيه المعلم إلى إدارة زمن النشاط باستخدام مؤقت ظاهر للطلبة."],
+       ["زيارة تبادلية","تنسيق زيارة لمعلم متميز في إدارة الصف مع بطاقة ملاحظة محددة."],
+       ["ورشة تدريبية","ورشة في مهارات إدارة السلوك الصفي وإثارة الدافعية."],
+       ["درس توضيحي","نمذجة إعطاء تعليمات قصيرة وواضحة قبل بدء النشاط."]],
+    r:[["زيارة المعلم الأول في حصة صفية للوقوف على إدارة الصف بفاعلية.",10,"بطاقة ملاحظة مكتملة"],
+       ["بدء كل حصة بتهيئة لا تتجاوز خمس دقائق تثير فضول الطلبة.",7,"نشاط التهيئة في التحضير"],
+       ["توزيع المشاركة على جميع الطلبة بأسلوب منظم مثل بطاقات الأسماء.",14,"ملاحظة مباشرة في زيارة المتابعة"]]},
+ 8:{s:[["درس توضيحي","تنفيذ المعلم الأول درسًا يطبّق استراتيجية تعلم نشط أمام المعلم."],
+       ["تدريس مشترك","تقاسم تنفيذ حصة واحدة وتولي المعلم الأول النشاط الرئيس."],
+       ["ورشة تدريبية","ورشة في استراتيجيات التعلم النشط المناسبة للدراسات الاجتماعية."],
+       ["زيارة تبادلية","تنسيق زيارة لمعلم متميز في تنويع استراتيجيات التدريس."]],
+    r:[["تطبيق استراتيجية تعلم نشط جديدة كل أسبوع وتدوين أثرها.",21,"التحضير وملاحظات التأمل الذاتي"],
+       ["تقليل زمن الشرح المباشر لصالح أنشطة ينفذها الطلبة.",14,"التوزيع الزمني في التحضير"],
+       ["تنفيذ درس تطبيقي يوظف استراتيجية متفقًا عليها ومناقشته مع الزملاء.",30,"تحضير الدرس ومحضر المناقشة"]]},
+ 9:{s:[["دعم تقني","تدريب عملي قصير على السبورة التفاعلية أو المنصة التعليمية."],
+       ["ورشة تدريبية","ورشة في توظيف أدوات الذكاء الاصطناعي في إعداد الأنشطة بصورة آمنة."],
+       ["توفير مصادر","مشاركة ملف مصادر رقمية جاهزة ومصنفة بحسب دروس الوحدة."]],
+    r:[["توظيف مصدر رقمي واحد على الأقل كل أسبوع يتفاعل معه الطلبة بأنفسهم.",14,"رابط المصدر في التحضير"],
+       ["تنفيذ حصة في مركز مصادر التعلم.",30,"كشف الحجز ومخرجات الطلبة"],
+       ["إعداد نشاط تفاعلي على المنصة ومتابعة نتائج الطلبة فيه.",21,"تقرير نتائج النشاط"]]},
+ 10:{s:[["تخطيط مشترك","بناء أداة تقويم متدرجة تقيس مستويات معرفية مختلفة."],
+        ["قراءة موجهة","قراءة وثيقة التقويم مع المعلم ومناقشة تطبيقها في الصف."],
+        ["ورشة تدريبية","ورشة في التقويم التكويني وتوظيف نتائجه في دعم التعلم."]],
+     r:[["قراءة وثيقة التقويم لتنويع أدوات القياس ومناقشتها مع المعلم الأول.",10,"ملخص النقاط المتفق عليها"],
+        ["تطبيق أداة تقويم تكويني قصيرة بعد كل هدف.",14,"نماذج من أدوات التقويم"],
+        ["تصميم أنشطة تقويم بثلاثة مستويات تراعي الفروق بين الطلبة.",21,"نماذج الأنشطة وإجابات الطلبة"]]},
+ 11:{s:[["تغذية راجعة فردية","تطبيق بطاقة تقويم ذاتي مع المعلم ومقارنتها بملاحظات الزيارة."],
+        ["قراءة موجهة","ترشيح مقال أو دليل تربوي مرتبط بجانب التطوير ومناقشته."],
+        ["تخطيط مشترك","إعداد خطة إنماء مهني فردية مرتبطة بنتائج الزيارة."]],
+     r:[["تعبئة بطاقة تقويم ذاتي شهرية وتحديد أولوية تطوير واحدة.",30,"بطاقة التقويم الذاتي"],
+        ["حضور برنامج إنماء مهني ونقل أثره إلى الصف.",45,"شهادة الحضور ونموذج تطبيق"]]},
+ 12:{s:[["تغذية راجعة فردية","توضيح اللوائح والإجراءات المطلوبة ومناقشة ما يعيق الالتزام بها."],
+        ["متابعة دورية","مراجعة سجلات التقويم والمتابعة مع المعلم في موعد ثابت."]],
+     r:[["استيفاء سجلات التقويم والمتابعة وتحديثها أولًا بأول.",7,"السجلات مكتملة"],
+        ["الالتزام بمواعيد بدء الحصة ونهايتها.",7,"سجل المتابعة"]]},
+ 13:{s:[["حلقة نقاش","جلسة لاختيار فكرة مبادرة تلبي حاجة فعلية لدى الطلبة."],
+        ["تخطيط مشترك","إعداد خطة مبادرة بهدف وفئة مستهدفة ومؤشر نجاح."],
+        ["متابعة دورية","مساندة المعلم في تنفيذ المبادرة وتوثيق أثرها."]],
+     r:[["تقديم مبادرة تربوية واحدة مرتبطة بالمادة خلال الفصل الدراسي.",45,"خطة المبادرة وتقرير الأثر"],
+        ["إشراك الطلبة أو أولياء الأمور في نشاط يخدم المجتمع المدرسي.",45,"توثيق النشاط"]]}
+};
+// مقترحات إضافية تظهر بحسب فرع المادة
+const BRANCH_BANK = {
+ geography:{
+  1:{s:[["توفير مصادر","تزويد المعلم بأنشطة متدرجة في قراءة مفتاح الخريطة والإحداثيات."]],r:[["تدريب الطلبة على مهارة خرائطية واحدة في كل درس.",21,"نماذج من خرائط الطلبة"]]},
+  3:{s:[["درس توضيحي","نمذجة خطوات الاستقصاء الجغرافي باستخدام جدول أو رسم بياني."]],r:[["تكليف الطلبة باستخراج استنتاجات من شكل بياني أو جدول.",14,"أوراق عمل الطلبة"]]},
+  6:{s:[["تخطيط مشترك","تضمين نشاط مهاري على الخريطة في خطة الدرس."]],r:[["إدراج نشاط تطبيقي على الخريطة في كل درس مناسب.",14,"النشاط في التحضير"]]},
+  8:{s:[["درس توضيحي","نمذجة تمثيل ظاهرة جغرافية بمجسم أو تجربة بسيطة."]],r:[["تنفيذ زيارة تبادلية للاطلاع على توظيف الخرائط في التدريس.",7,"بطاقة ملاحظة الزيارة"]]},
+  9:{s:[["دعم تقني","تدريب المعلم على استخدام Google Earth في عرض الظواهر."]],r:[["توظيف التقنيات الجغرافية مثل GIS وGoogle Earth في شرح الظواهر.",21,"رابط النشاط أو صور منه"]]},
+  10:{s:[["توفير مصادر","تزويد المعلم بسلّم تقدير لمهارات الرسم والقياس على الخريطة."]],r:[["استخدام سلّم تقدير لتقويم المهارات الخرائطية وتصحيح الأخطاء فورًا.",14,"سلّم التقدير مطبقًا"]]},
+  13:{s:[],r:[["تفعيل نادي الجغرافيا أو تنفيذ نشاط بيئي مع الطلبة.",45,"خطة النشاط وصوره"]]}},
+ history:{
+  1:{s:[["توفير مصادر","تزويد المعلم بنماذج خطوط زمنية جاهزة لدروس الوحدة."]],r:[["توظيف خط زمني يبنيه الطلبة في دروس الأحداث المتسلسلة.",14,"خطوط زمنية من إعداد الطلبة"]]},
+  3:{s:[["درس توضيحي","نمذجة المقارنة بين روايتين تاريخيتين للحدث نفسه."]],r:[["تدريب الطلبة على تحليل أسباب الحدث ونتائجه بمخطط منظم.",14,"مخططات من عمل الطلبة"]]},
+  6:{s:[["تخطيط مشترك","بناء تسلسل للدرس يربط الأسباب بالأحداث والنتائج."]],r:[["توضيح التسلسل الزمني وعلاقة السبب بالنتيجة في التحضير.",14,"تحضير درسين"]]},
+  8:{s:[["درس توضيحي","نمذجة لعب الأدوار أو السرد القصصي في عرض حدث تاريخي."]],r:[["إعداد درس تطبيقي يوظف المصادر التاريخية الأولية.",21,"تحضير الدرس ونسخة من المصدر"]]},
+  9:{s:[["توفير مصادر","ترشيح وثائق وصور وأفلام تاريخية موثوقة مرتبطة بالدرس."]],r:[["عرض وثيقة أو صورة تاريخية وتحليلها مع الطلبة في كل وحدة.",21,"بطاقة تحليل المصدر"]]},
+  10:{s:[["تخطيط مشترك","صياغة أسئلة تعليل ومقارنة واستنتاج لدرس قادم."]],r:[["تضمين التقويم أسئلة تعليل ومقارنة بدل الاكتفاء بأسئلة التذكر.",14,"نماذج الأسئلة"]]},
+  13:{s:[],r:[["تنظيم معرض تراثي أو ندوة تاريخية مصغرة مع الطلبة.",45,"خطة الفعالية وصورها"]]}},
+ citizenship:{
+  1:{s:[["توفير مصادر","تزويد المعلم بمواقف من الواقع لربط الحقوق بالواجبات."]],r:[["ربط كل درس بموقف واقعي من حياة الطالب ومجتمعه.",14,"المواقف في التحضير"]]},
+  3:{s:[["درس توضيحي","نمذجة نشاط حل مشكلة مجتمعية ضمن فرق عمل."]],r:[["تكليف الطلبة باقتراح حلول لقضية مجتمعية وعرضها.",21,"عروض الطلبة"]]},
+  6:{s:[["تخطيط مشترك","إضافة نشاط وجداني يعزز المواطنة إلى خطة الدرس."]],r:[["تصميم أنشطة صفية تعزز قيم المواطنة والمسؤولية المجتمعية.",21,"نماذج الأنشطة"]]},
+  8:{s:[["درس توضيحي","نمذجة إدارة مناظرة صفية قصيرة بقواعد واضحة."]],r:[["تنفيذ مناظرة أو عصف ذهني حول قضية وطنية مرتبطة بالدرس.",21,"خطة النشاط وملخص آراء الطلبة"]]},
+  9:{s:[["توفير مصادر","ترشيح منصات رسمية تعرض المبادرات والمشاريع الوطنية."]],r:[["ربط الدرس بمبادرة أو مشروع وطني قائم من مصدر رسمي.",14,"المصدر في التحضير"]]},
+  10:{s:[["توفير مصادر","تزويد المعلم ببطاقة ملاحظة لتقويم القيم والاتجاهات."]],r:[["استخدام بطاقة ملاحظة لتقويم الجانب القيمي أثناء النقاش.",21,"بطاقات الملاحظة"]]},
+  13:{s:[],r:[["تنفيذ نشاط تطوعي يربط المدرسة بالمجتمع المحلي.",45,"خطة النشاط وتقريره"]]}}
+};
+// للبنود المجيدة (تقدير 1 أو 2)
+const STRONG_BANK = {s:[["حلقة نقاش","إتاحة وقت في لقاء المادة ليعرض المعلم ممارسته الناجحة على زملائه."]],
+ r:[["استضافة زميل في زيارة تبادلية لنقل الممارسة الناجحة في هذا البند.",30,"بطاقة ملاحظة الزيارة"],
+    ["توثيق الممارسة الناجحة في ملف مشترك لمعلمي المادة.",30,"ملف الممارسة"]]};
+
+const HISTORY_KEY='supervisory_visits_history', DRAFT_KEY='supervisory_form_draft_v2', MIG_KEY='supervisory_migrated_v3';
+const ITEMS=DOMAINS.flatMap(d=>d.items.map(i=>({...i,domain:d.title,fields:i.sentence.filter(x=>x.f)})));
+const item=id=>ITEMS.find(i=>i.id==id);
+const LEVELS=["متميز","جيد","ملائم","غير ملائم","ضعيف"];
+const BRANCH={'عام':'general','جغرافيا':'geography','تاريخ':'history','تربية وطنية':'citizenship'};
+const GRADES=["الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر"];
+const PERIODS=["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة"];
+const ROLES=["المعلم الأول","المشرف التربوي","مدير المدرسة"];
+const REC_ST={open:'لم يبدأ',doing:'قيد التنفيذ',done:'تم التنفيذ'}, SUP_ST={done:'قُدّم',plan:'مخطط له'};
+const PRIO=['عالية','متوسطة','منخفضة'], OWNERS=['المعلم','المعلم الأول','المعلم والمعلم الأول'];
+const STEPS=['البيانات','التقييم','الدعم والتوصيات','التقرير'];
+const LIMIT=1000;
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString()+Math.random().toString(36).slice(2,6);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>iso(new Date());
+const parseD=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const addDays=(s,n)=>{const d=parseD(s)||new Date();d.setDate(d.getDate()+n);return iso(d)};
+const fmtD=s=>{const d=parseD(s);return d?new Intl.DateTimeFormat('ar-u-nu-latn-ca-gregory',{day:'numeric',month:'long',year:'numeric'}).format(d):'بدون تاريخ'};
+const nameKey=s=>(s||'').trim().replace(/\s+/g,' ').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652]/g,'');
+
+/* ---------- التخزين ---------- */
+function readAll(){try{const a=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');return Array.isArray(a)?a.map(norm):[]}catch(e){return[]}}
+function writeAll(a){try{localStorage.setItem(HISTORY_KEY,JSON.stringify(a));return true}catch(e){toast('تعذر الحفظ على هذا الجهاز. نزّل نسخة احتياطية ثم احذف زيارات قديمة.');return false}}
+// تحويل السجلات القديمة: التوصيات النصية تصبح قائمة منظمة
+function norm(v){
+  v.id=String(v.id);v.data=v.data||{};
+  if(!Array.isArray(v.recs)){v.recs=[];ITEMS.forEach(i=>{const t=v.data[`fb-${i.id}-recommendation`];
+    if(t)t.split('\n').map(x=>x.replace(/^\s*-\s*/,'').trim()).filter(Boolean).forEach((x,n)=>v.recs.push({id:`old-${i.id}-${n}`,item:i.id,text:x,prio:prioOf(v,i.id),due:'',evidence:'',owner:'المعلم',status:'open'}))})}
+  if(!Array.isArray(v.supports))v.supports=[];
+  return v}
+function saveVisit(v){
+  v.teacher=(v.data.teacher_name||'').trim();v.date=v.data.visit_date||'';v.school=v.data.school_name||'';
+  v.created=v.created||new Date().toISOString();v.lastUpdated=new Date().toISOString();
+  const a=readAll(),i=a.findIndex(x=>x.id===v.id);i<0?a.push(v):a[i]=v;return writeAll(a)}
+let cur=null,dirty=false,timer;
+function touch(){dirty=true;const s=$('.saved');if(s)s.textContent='جارٍ الحفظ…';clearTimeout(timer);timer=setTimeout(flush,350)}
+function flush(){clearTimeout(timer);if(!dirty||!cur)return;
+  if(!(cur.data.teacher_name||'').trim()&&!ITEMS.some(i=>scoreOf(cur,i.id)||cur.data['na-'+i.id])){return}
+  if(saveVisit(cur)){dirty=false;const s=$('.saved');if(s)s.textContent='محفوظ'}}
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>document.hidden&&flush());
+function draftToVisit(d){return norm({id:'draft-'+uid(),data:d,created:new Date().toISOString()})}
+function sameData(a,b){const k=new Set([...Object.keys(a),...Object.keys(b)]);k.delete('visit_id');for(const x of k)if((a[x]||'')!==(b[x]||''))return false;return true}
+function hasWork(d){return !!(d.teacher_name||'').trim()||Object.keys(d).some(k=>k.startsWith('select-')&&d[k])}
+function migrate(){if(localStorage.getItem(MIG_KEY))return;
+  try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');
+    if(d&&hasWork(d)){const a=readAll();if(!a.some(v=>sameData(v.data,d))){const v=draftToVisit(d);v.teacher=d.teacher_name||'';v.date=d.visit_date||'';v.school=d.school_name||'';a.push(v);if(!writeAll(a))return}}
+    localStorage.setItem(MIG_KEY,'1')}catch(e){}}
+
+/* ---------- الحساب ---------- */
+function scoreOf(v,id){const it=item(id);if(v.data['na-'+id])return null;let m=0;
+  for(const f of it.fields){const n=f.o.indexOf(v.data[`select-${id}-${f.f}`])+1;if(!n)return null;m=Math.max(m,n)}return m}
+function levelName(id,s){if(!s)return'';const f=item(id).fields[0].o;return [8,12,13].includes(+id)?f[s-1]:LEVELS[s-1]}
+function prioOf(v,id){const s=id?scoreOf(v,id):3;return s>=4?'عالية':s===3?'متوسطة':'منخفضة'}
+function stats(v){const s=ITEMS.map(i=>scoreOf(v,i.id));const r=s.filter(Boolean);
+  return{scores:s,rated:r.length,na:ITEMS.filter(i=>v.data['na-'+i.id]).length,avg:r.length?r.reduce((a,b)=>a+b,0)/r.length:null,strong:r.filter(x=>x<=2).length,weak:r.filter(x=>x>=3).length}}
+const nb=n=>n===1?'بند واحد':n===2?'بندان':n<=10?`${n} بنود`:`${n} بندًا`;
+const fb=(v,id,k)=>(v.data[`fb-${id}-${k}`]||'').trim();
+function canned(id,t){t=(t||'').trim();return Object.values(item(id).feedback).some(f=>f.strong===t||f.weak===t)}
+function autoNote(id,onlyReplace){const s=scoreOf(cur,id);const F=item(id).feedback,f=F[BRANCH[cur.data.subject_branch]]||F.general;
+  for(const [k,on,t] of[['strength',s&&s<=2,f.strong],['improvement',s>=3,f.weak]]){const key=`fb-${id}-${k}`,val=(cur.data[key]||'').trim();
+    if(val&&!canned(id,val))continue;if(onlyReplace&&!val)continue;cur.data[key]=on?t:''}}
+function prevVisit(v){const k=nameKey(v.data.teacher_name);if(!k)return null;
+  return readAll().filter(x=>x.id!==v.id&&nameKey(x.data.teacher_name||x.teacher)===k&&(!v.date&&!v.data.visit_date||(x.date||'')<=(v.data.visit_date||'9'))).sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0]||null}
+
+/* ---------- نصوص حقول النظام (1000 حرف لكل حقل) ---------- */
+const PORTAL=[['strength','جوانب الإجادة في الأداء وأدلتها'],['improvement','الجوانب التي تحتاج إلى تطوير في الأداء وأدلتها'],['support','الدعم المقدم'],['recs','التوصيات']];
+// السطر الجديد يُحسب حرفين لأن بعض الأنظمة تحسبه كذلك
+const plen=t=>t.length+(t.match(/\n/g)||[]).length;
+const shortNote=t=>{const i=t.search(/،\s*(مما|وذلك من خلال)/);return i>0?t.slice(0,i)+'.':t};
+function fit(full,short,rest){ // full/short: قوائم أسطر بالترتيب، rest: أسماء
+  const j=a=>a.map(x=>'- '+x).join('\n');
+  if(plen(j(full))<=LIMIT)return{t:j(full),mode:0};
+  if(plen(j(short))<=LIMIT)return{t:j(short),mode:1};
+  for(let n=short.length-1;n>=0;n--){const t=j(short.slice(0,n))+(n?'\n':'')+rest(n);if(plen(t)<=LIMIT)return{t,mode:2,left:short.length-n}}
+  return{t:'',mode:2,left:short.length}}
+function portalAuto(v,k){
+  if(k==='strength'||k==='improvement'){const best=k==='strength';
+    const l=ITEMS.filter(i=>!v.data['na-'+i.id]&&fb(v,i.id,k)).sort((a,b)=>best?(scoreOf(v,a.id)||9)-(scoreOf(v,b.id)||9):(scoreOf(v,b.id)||0)-(scoreOf(v,a.id)||0));
+    return fit(l.map(i=>fb(v,i.id,k)),l.map(i=>shortNote(fb(v,i.id,k))),n=>(best?'- الإجادة كذلك في: ':'- الحاجة إلى التطوير كذلك في: ')+l.slice(n).map(i=>i.name).join('، ')+'.')}
+  if(k==='support'){const l=[...v.supports].filter(s=>s.text.trim()).sort((a,b)=>(a.status==='plan')-(b.status==='plan'));
+    const s1=s=>{const t=s.text.trim(),w=s.type.split(' ')[0];return s.type==='أخرى'||t.split(/\s+/).slice(0,3).some(x=>x.replace(/^ال/,'')===w)?t:`${s.type}: ${t}`};
+    return fit(l.map(s=>s1(s)+(s.status==='plan'?` (مخطط له${s.date?' بتاريخ '+fmtD(s.date):''})`:'')),l.map(s=>s.text.trim()+(s.status==='plan'?' (مخطط له)':'')),n=>'- '+[...new Set(l.slice(n).map(s=>s.type+(s.status==='plan'?' (مخطط لها)':'')))].join('، ')+'.')}
+  const l=[...v.recs].filter(r=>r.text.trim()).sort((a,b)=>PRIO.indexOf(a.prio)-PRIO.indexOf(b.prio));
+  const c=t=>t.trim().replace(/[.،\s]+$/,'');
+  return fit(l.map(r=>c(r.text)+(r.due?`، في موعد أقصاه ${fmtD(r.due)}`:'')+(r.evidence.trim()?`، ودليل التنفيذ: ${c(r.evidence)}`:'')+'.'),l.map(r=>c(r.text)+(r.due?` (${fmtD(r.due)})`:'')+'.'),n=>`- متابعة بقية التوصيات المدونة في تقرير الزيارة (العدد: ${l.length-n}).`)}
+function portalText(v,k){const o=v.data['portal-'+k];return o!=null&&o!==''?{t:o,edited:true}:portalAuto(v,k)}
+function portalMsg(p){return p.edited?'نص معدّل بيدك، ولا يتغير تلقائيًا.':p.mode===1?'اختُصر النص ليناسب الحد.':p.mode===2?'النص أطول من الحد، فذُكرت الأقل أولوية بإيجاز في آخره. راجعه.':''}
+
+/* ---------- التنقل ---------- */
+function go(h){flush();if(location.hash===h)route();else location.hash=h}
+function route(){
+  if(cur&&dirty)flush();
+  const m=/^#v\/([^/]+)\/([1-4])$/.exec(location.hash);
+  if(m){const id=decodeURIComponent(m[1]);if(!cur||cur.id!==id){cur=readAll().find(v=>v.id===id)||null}
+    if(cur){visit(+m[2]);scrollTo({top:0,behavior:'instant'});return}}
+  cur=null;home();scrollTo({top:0,behavior:'instant'})}
+addEventListener('hashchange',route);
+let toastT;function toast(msg,act,fn){const o=$('.toast');if(o)o.remove();const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;
+  if(act){const b=document.createElement('button');b.textContent=act;b.onclick=()=>{t.remove();fn()};t.append(b)}document.body.append(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),act?9000:4500)}
+
+/* ---------- الرئيسية ---------- */
+const CONTOUR=(()=>{let p='';[[180,60,9],[760,190,11],[1120,20,7]].forEach(([x,y,n],k)=>{for(let i=1;i<=n;i++){let d='';for(let a=0;a<=36;a++){const t=a/36*2*Math.PI,r=i*21*(1+.16*Math.sin(3*t+k)+.1*Math.cos(2*t+i*.12+k*2));d+=(a?'L':'M')+(x+r*1.7*Math.cos(t)).toFixed(0)+' '+(y+r*Math.sin(t)).toFixed(0)}p+=`<path d="${d}Z"/>`}});return`<svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${p}</svg>`})();
+const mini=v=>`<div class="mini" aria-hidden="true">${ITEMS.map(i=>`<i class="${v.data['na-'+i.id]?'tna':scoreOf(v,i.id)?'t'+scoreOf(v,i.id):''}"></i>`).join('')}</div>`;
+let q='',fuAll=false;
+function sortV(a){return a.sort((x,y)=>(y.date||'').localeCompare(x.date||'')||(y.created||'').localeCompare(x.created||''))}
+function vList(all){const k=nameKey(q);const l=all.filter(v=>!k||nameKey([v.teacher,v.data.lesson_title,v.data.class_grade,v.data.subject_branch,v.school,v.date,fmtD(v.date)].join(' ')).includes(k));
+  if(!all.length)return`<div class="empty"><b>لا توجد زيارات بعد</b>اضغط «زيارة جديدة» لتسجيل أول زيارة، أو استعد نسخة احتياطية سابقة من قسم «النسخة الاحتياطية».</div>`;
+  if(!l.length)return`<div class="empty"><b>لا توجد نتيجة</b>جرّب جزءًا من اسم المعلم أو عنوان الدرس.</div>`;
+  return`<ul class="visits">${l.map(v=>{const s=stats(v),d=s.rated+s.na;return`<li><div><button class="vopen" data-a="open" data-id="${esc(v.id)}" data-s="${d===13?4:v.teacher&&v.date?2:1}"><b>${esc(v.teacher||'زيارة بدون اسم معلم')}</b><span>${[fmtD(v.date),v.data.class_grade&&'الصف '+v.data.class_grade,v.data.lesson_title].filter(Boolean).map(esc).join('، ')}</span><span>${d===13?'التقييم مكتمل':`قُيّم ${d} من 13`}${v.recs.length?`، التوصيات المنفذة ${v.recs.filter(r=>r.status==='done').length} من ${v.recs.length}`:''}</span></button>${mini(v)}</div>
+  <div class="vact"><button class="link" data-a="open" data-id="${esc(v.id)}" data-s="4">التقرير</button><button class="link" data-a="xl1" data-id="${esc(v.id)}">إكسل</button><button class="link del" data-a="del" data-id="${esc(v.id)}">حذف</button></div></li>`}).join('')}</ul>`}
+const stSel=(vid,r)=>`<select data-c="recst" data-v="${esc(vid)}" data-r="${esc(r.id)}" aria-label="حالة التوصية">${Object.entries(REC_ST).map(([k,t])=>`<option value="${k}" ${r.status===k?'selected':''}>${t}</option>`).join('')}</select>`;
+function home(){
+  const all=sortV(readAll()),t=today();document.title='المرشد الإشرافي';
+  const fu=all.flatMap(v=>v.recs.filter(r=>r.status!=='done').map(r=>({v,r}))).sort((a,b)=>(a.r.due||'9999').localeCompare(b.r.due||'9999'));
+  const need=ITEMS.map(i=>({i,n:all.filter(v=>scoreOf(v,i.id)>=3).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,4);
+  app.innerHTML=`<header class="hero">${CONTOUR}<div class="wrap"><div><h1>المرشد الإشرافي</h1><p>تسجيل الزيارات الصفية ومتابعة أثرها، لمادة الدراسات الاجتماعية والمواد الأخرى</p></div><div class="hb"><button class="btn big" data-a="new">زيارة جديدة</button>${isApp()?"":`<button class="btn ghost" data-a="install">تثبيت التطبيق</button>`}</div></div></header>
+  <main class="wrap home"><section><div class="bar"><h2>الزيارات</h2>${all.length?`<button class="btn" data-a="xlall">كل الزيارات في إكسل</button>`:''}</div>
+  ${all.length>3?`<div class="bar"><input type="search" id="q" value="${esc(q)}" placeholder="ابحث باسم المعلم أو الدرس أو الصف" aria-label="بحث في الزيارات"></div>`:''}<div id="vl">${vList(all)}</div></section>
+  <div class="side">${fu.length?`<section><h2>توصيات تنتظر المتابعة</h2><ul class="fu">${(fuAll?fu:fu.slice(0,5)).map(({v,r})=>`<li><div class="who">${esc(v.teacher||'بدون اسم')}</div><p>${esc(r.text)}</p><p class="${r.due&&r.due<t?'late':'small'}">${r.due?(r.due<t?'تجاوزت الموعد: ':'الموعد: ')+fmtD(r.due):'بدون موعد'}</p>${stSel(v.id,r)}</li>`).join('')}</ul>${fu.length>5?`<button class="link" data-a="fuall">${fuAll?'عرض الأقرب فقط':`عرض الكل (${fu.length})`}</button>`:''}</section>`:''}
+  ${need.length?`<section><h2>أكثر البنود حاجة للتطوير</h2>${need.map(x=>`<div class="need">${x.i.name} <span class="small">(الزيارات: ${x.n})</span><div style="width:${x.n/need[0].n*100}%"></div></div>`).join('')}<p class="small">يساعدك هذا في اختيار موضوع الورشة القادمة.</p></section>`:''}
+  <section><h2>النسخة الاحتياطية</h2><p class="small">الزيارات محفوظة على هذا الجهاز وحده. نزّل نسخة بين حين وآخر.</p><button class="link" data-a="backup">تنزيل نسخة</button> <button class="link" data-a="restore">استعادة نسخة</button><input type="file" id="imp" accept=".json,application/json" hidden></section></div></main>
+  <footer>تصميم: أ. عبدالله بن خلف الرواحي</footer>`}
+
+/* ---------- شاشة الزيارة ---------- */
+let opened=new Set(),errs={};
+function cells(){return DOMAINS.map(d=>`<div style="flex:${d.items.length}">${d.items.map(i=>{const s=scoreOf(cur,i.id),n=cur.data['na-'+i.id];return`<button data-a="jump" data-id="${i.id}" class="${n?'tna':s?'t'+s:''}" title="${esc(i.name)}" aria-label="${esc(i.name)}: ${n?'لم يُلاحظ':s?levelName(i.id,s):'بدون تقدير'}">${i.id}</button>`}).join('')}</div>`).join('')}
+const counted=()=>{const s=stats(cur);return`${s.rated+s.na} من 13`};
+function visit(n){
+  document.title=(cur.data.teacher_name||'زيارة جديدة')+' - المرشد الإشرافي';
+  app.innerHTML=`<header class="top"><div class="wrap"><button data-a="home">الزيارات</button><b>${esc(cur.data.teacher_name||'زيارة جديدة')}</b><span class="saved" role="status">${cur.created?'محفوظ':''}</span></div></header>
+  <nav class="steps" aria-label="خطوات الزيارة"><ol>${STEPS.map((s,i)=>`<li><button data-a="step" data-n="${i+1}" ${i+1===n?'aria-current="step"':''}>${s}</button></li>`).join('')}</ol></nav>
+  ${n===2?`<div class="strip"><div class="wrap"><div class="cells">${cells()}</div><span class="count">${counted()}</span></div></div>`:''}
+  <main class="wrap page" id="pg">${[stepInfo,stepRate,stepAct,stepReport][n-1]()}</main>
+  <div class="nav"><div class="wrap">${n>1?`<button class="btn" data-a="step" data-n="${n-1}">السابق</button>`:'<span></span>'}${n<4?`<button class="btn main" data-a="step" data-n="${n+1}">التالي: ${STEPS[n]}</button>`:`<button class="btn main" data-a="home">إنهاء والعودة للزيارات</button>`}</div></div>`}
+const inp=(k,l,type='text',x='',c='')=>`<div class="f ${c}"><label for="${k}">${l}</label><input type="${type}" id="${k}" data-k="${k}" value="${esc(cur.data[k])}" ${x}>${errs[k]?`<div class="err" role="alert">${errs[k]}</div>`:''}</div>`;
+const sel=(k,l,o)=>{const v=cur.data[k]||'';return`<div class="f"><label for="${k}">${l}</label><select id="${k}" data-k="${k}"><option value="">اختر</option>${(v&&!o.includes(v)?[v,...o]:o).map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select></div>`};
+const pick=(k,l,o,c='')=>`<div class="f ${c}"><label>${l}</label><div class="pick" role="group" aria-label="${l}">${o.map(x=>`<button data-a="pick" data-k="${k}" data-v="${x}" aria-pressed="${cur.data[k]===x}">${x}</button>`).join('')}</div></div>`;
+function stepInfo(){const names=[...new Map(readAll().filter(v=>v.teacher).map(v=>[nameKey(v.teacher),v.teacher])).values()];
+  return`<h2>بيانات الزيارة</h2><p class="lead">اسم المعلم والتاريخ مطلوبان. بقية الحقول اختيارية وتظهر في التقرير.</p><div class="panel grid">
+  ${inp('teacher_name','اسم المعلم','text','list="names" autocomplete="off"','w2')}<datalist id="names">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+  ${inp('visit_date','تاريخ الزيارة','date')}
+  ${pick('subject_branch','فرع المادة',Object.keys(BRANCH),'w2')}${inp('lesson_title','عنوان الدرس')}
+  ${sel('class_grade','الصف',GRADES)}${inp('class_section','الشعبة','text','placeholder="مثال: 3"')}${sel('class_period','الحصة',PERIODS)}
+  ${inp('school_name','اسم المدرسة')}${inp('visitor_name','اسم الزائر')}${sel('visitor_role','صفة الزائر',ROLES)}</div><div id="prev">${prevBox()}</div>`}
+function prevBox(){const p=prevVisit(cur);if(!p)return'';const o=p.recs;const s=stats(p);
+  return`<section class="prev"><h3>الزيارة السابقة: ${fmtD(p.date)}</h3><p class="small">بنود الإجادة: ${s.strong}، بنود التطوير: ${s.weak}</p>${o.length?`<p>ما الذي نُفّذ من توصياتها؟ حدّث الحالة هنا.</p><ul>${o.map(r=>`<li><span>${esc(r.text)}</span>${stSel(p.id,r)}</li>`).join('')}</ul>`:'<p>لا توجد توصيات مسجلة فيها.</p>'}</section>`}
+function stepRate(){return`<h2>تقييم الأداء</h2><p class="lead">اختر التقدير بضغطة واحدة، وتُكتب العبارة والملاحظة تلقائيًا. عدّل ما تريد.</p>${DOMAINS.map(d=>`<section class="dom"><h3>${d.title}</h3>${d.items.map(i=>`<article class="item" id="it${i.id}">${itemBody(i.id)}</article>`).join('')}</section>`).join('')}`}
+function itemBody(id){const i=item(id),s=scoreOf(cur,id),na=cur.data['na-'+id],D=cur.data;
+  const any=s||na||i.fields.some(f=>D[`select-${id}-${f.f}`]);
+  const note=(k,l,c)=>`<div class="note ${c}"><label for="n${id}${k}">${l}</label><textarea id="n${id}${k}" rows="3" data-k="fb-${id}-${k}">${esc(D[`fb-${id}-${k}`])}</textarea></div>`;
+  const op=opened.has(cur.id+id),S=fb(cur,id,'strength')||(s&&s<=2)||op,W=fb(cur,id,'improvement')||s>=3||op;
+  return`<h4>${id}. ${i.name}</h4><details><summary>${i.desc}</summary><ul>${i.questions.map(x=>`<li>${x}</li>`).join('')}</ul></details>
+  <div class="rate" role="group" aria-label="تقدير ${i.name}">${(i.fields[0].o.length===5?[1,2,3,4,5]:[1,2,3,4]).map(n=>`<button data-a="rate" data-id="${id}" data-n="${n}" aria-pressed="${s===n}" class="${s===n?'t'+n:''}"><b>${n}</b>${levelName(id,n)}</button>`).join('')}<button class="na ${na?'tna':''}" data-a="na" data-id="${id}" aria-pressed="${!!na}">لم يُلاحظ</button></div>
+  ${any&&!na?`<p class="say">${i.sentence.map(x=>typeof x==='string'?esc(x):`<select data-sel="${id}" data-f="${x.f}" aria-label="تعديل العبارة"><option value="">---</option>${x.o.map(o=>`<option ${D[`select-${id}-${x.f}`]===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`).join(' ')}</p>
+  ${S?note('strength','جوانب الإجادة وأدلتها','s'):''}${W?note('improvement','الجوانب التي تحتاج إلى تطوير وأدلتها','w'):''}
+  <div class="row">${S&&W?'':`<button class="link" data-a="both" data-id="${id}">${S?'أضف جانب تطوير':'أضف جانب إجادة'}</button>`}<button class="link" data-a="clear" data-id="${id}">مسح التقدير</button></div>`:''}`}
+function refreshItem(id){const e=$('#it'+id);if(e){const f=document.activeElement,a=f&&e.contains(f)&&f.dataset.a?`[data-a="${f.dataset.a}"]${f.dataset.n?`[data-n="${f.dataset.n}"]`:''}`:f&&e.contains(f)&&f.dataset.f?`[data-f="${f.dataset.f}"]`:'';e.innerHTML=itemBody(id);if(a){const x=e.querySelector(a);if(x)x.focus({preventScroll:true})}}
+  $('.cells').innerHTML=cells();$('.count').textContent=counted()}
+
+/* ---------- الدعم والتوصيات ---------- */
+let extra=new Set();
+function bankFor(id){if(!id)return BANK[0];const s=scoreOf(cur,id);const b=BRANCH_BANK[BRANCH[cur.data.subject_branch]]?.[id]||{s:[],r:[]};
+  if(s&&s<=2)return{s:STRONG_BANK.s,r:STRONG_BANK.r};return{s:[...b.s,...BANK[id].s],r:[...b.r,...BANK[id].r]}}
+const meta=(k,x)=>k==='supports'?`${esc(x.type)}، ${SUP_ST[x.status]}${x.date?' '+fmtD(x.date):''}`:`${x.due?'الموعد '+fmtD(x.due):'بدون موعد'}، أولوية ${esc(x.prio)}، ${REC_ST[x.status]}`;
+function actBody(id){const b=bankFor(id),S=cur.supports.filter(x=>x.item==id),R=cur.recs.filter(x=>x.item==id);
+  const opt=(o,v)=>o.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+  return`<div class="cols"><div><h4>الدعم المقدم</h4>${S.map(s=>`<div class="card"><textarea rows="2" data-e="supports" data-r="${s.id}" data-p="text" aria-label="وصف الدعم">${esc(s.text)}</textarea><details class="more"><summary>${meta("supports",s)}</summary><div class="mf"><label class="full">نوع الدعم<select data-e="supports" data-r="${s.id}" data-p="type">${opt(SUPPORT_TYPES,s.type)}</select></label><label>الحالة<select data-e="supports" data-r="${s.id}" data-p="status">${Object.entries(SUP_ST).map(([k,t])=>`<option value="${k}" ${s.status===k?'selected':''}>${t}</option>`).join('')}</select></label><label>التاريخ<input type="date" data-e="supports" data-r="${s.id}" data-p="date" value="${esc(s.date)}"></label></div></details><button class="link del" data-a="rm" data-e="supports" data-r="${s.id}" data-id="${id}">حذف</button></div>`).join('')}
+  ${b.s.map((x,n)=>[x,n]).filter(([x])=>!S.some(s=>s.src===x[1])).map(([x,n])=>`<button class="sug" data-a="adds" data-id="${id}" data-n="${n}"><span><b>${x[0]}</b>${x[1]}</span></button>`).join('')}<button class="link" data-a="adds" data-id="${id}" data-n="-1">اكتب دعمًا آخر</button></div>
+  <div><h4>التوصيات</h4>${R.map(r=>`<div class="card"><textarea rows="2" data-e="recs" data-r="${r.id}" data-p="text" aria-label="نص التوصية">${esc(r.text)}</textarea><details class="more"><summary>${meta("recs",r)}</summary><div class="mf"><label>الموعد<input type="date" data-e="recs" data-r="${r.id}" data-p="due" value="${esc(r.due)}"></label><label>الأولوية<select data-e="recs" data-r="${r.id}" data-p="prio">${opt(PRIO,r.prio)}</select></label><label>المسؤول<select data-e="recs" data-r="${r.id}" data-p="owner">${opt(OWNERS,r.owner)}</select></label><label>الحالة<select data-e="recs" data-r="${r.id}" data-p="status">${Object.entries(REC_ST).map(([k,t])=>`<option value="${k}" ${r.status===k?'selected':''}>${t}</option>`).join('')}</select></label><label class="full">دليل التنفيذ<input type="text" data-e="recs" data-r="${r.id}" data-p="evidence" value="${esc(r.evidence)}"></label></div></details><button class="link del" data-a="rm" data-e="recs" data-r="${r.id}" data-id="${id}">حذف</button></div>`).join('')}
+  ${b.r.map((x,n)=>[x,n]).filter(([x])=>!R.some(r=>r.src===x[0])).map(([x,n])=>`<button class="sug" data-a="addr" data-id="${id}" data-n="${n}"><span>${x[0]}</span></button>`).join('')}<button class="link" data-a="addr" data-id="${id}" data-n="-1">اكتب توصية أخرى</button></div></div>`}
+function actIds(){const has=i=>cur.supports.some(x=>x.item==i.id)||cur.recs.some(x=>x.item==i.id);
+  return ITEMS.filter(i=>scoreOf(cur,i.id)>=3||has(i)||extra.has(cur.id+'_'+i.id)).sort((a,b)=>(scoreOf(cur,b.id)||0)-(scoreOf(cur,a.id)||0)||a.id-b.id).map(i=>i.id)}
+function stepAct(){const ids=actIds(),rest=ITEMS.filter(i=>!ids.includes(i.id));
+  const head=id=>{const s=scoreOf(cur,id);return`<header>${s?`<span class="chip t${s}" title="${levelName(id,s)}">${s}</span>`:''}<h3>${item(id).name}</h3></header>`};
+  return`<h2>الدعم المقدم والتوصيات</h2><p class="lead">${ids.length?'البنود الأكثر حاجة للتطوير أولًا. اضغط على أي مقترح لإضافته، ثم عدّله كما تشاء.':'لا توجد بنود بتقدير 3 أو أكثر. أضف دعمًا عامًا، أو اختر بندًا لتعزيزه.'}</p>
+  ${ids.map(id=>`<section class="act" id="ac${id}">${head(id)}<div class="ab">${actBody(id)}</div></section>`).join('')}
+  <section class="act" id="ac0"><header><h3>دعم وتوصيات عامة على الزيارة</h3></header><div class="ab">${actBody(0)}</div></section>
+  ${rest.length?`<div class="f" style="max-width:420px"><label for="more">أضف دعمًا أو توصية لبند آخر</label><select id="more"><option value="">اختر البند</option>${rest.map(i=>`<option value="${i.id}">${i.id}. ${i.name}</option>`).join('')}</select></div>`:''}
+  <div class="f" style="margin-top:20px"><label for="general_notes">ملاحظات عامة (تظهر في التقرير)</label><textarea id="general_notes" rows="3" data-k="general_notes">${esc(cur.data.general_notes)}</textarea></div>`}
+const refreshAct=id=>{$('#ac'+id+' .ab').innerHTML=actBody(id)};
+
+/* ---------- التقرير ---------- */
+const info=v=>[['المعلم',v.data.teacher_name],['التاريخ',v.data.visit_date?fmtD(v.data.visit_date):''],['المدرسة',v.data.school_name],['فرع المادة',v.data.subject_branch],['الصف والشعبة',[v.data.class_grade,v.data.class_section].filter(Boolean).join(' / ')],['الحصة',v.data.class_period],['عنوان الدرس',v.data.lesson_title],['الزائر',[v.data.visitor_name,v.data.visitor_role&&`(${v.data.visitor_role})`].filter(Boolean).join(' ')]];
+const itName=id=>+id?item(id).name:'عام';
+function reportHtml(v){const s=stats(v),I=info(v),p=prevVisit(v);const cell=x=>`<td><b>${x[0]}</b>${esc(x[1]||'-')}</td>`;
+  return`<div class="report" dir="rtl"><h1>تقرير زيارة صفية</h1><table class="info"><tbody><tr>${I.slice(0,4).map(cell).join('')}</tr><tr>${I.slice(4).map(cell).join('')}</tr></tbody></table>
+  <p class="stats">بنود الإجادة (1 و2): ${s.strong}، بنود التطوير (3 فأعلى): ${s.weak}، لم يُلاحظ: ${s.na}${s.avg?`، متوسط التقدير: ${s.avg.toFixed(1)} (1 هو الأفضل)`:''}</p>
+  <h2>التقييم والملاحظات</h2><table><thead><tr><th class="c">م</th><th style="width:21%">البند</th><th class="c">التقدير</th><th>الملاحظات وأدلتها</th></tr></thead><tbody>${ITEMS.map(i=>{const x=scoreOf(v,i.id),na=v.data['na-'+i.id],a=fb(v,i.id,'strength'),b=fb(v,i.id,'improvement'),two=a&&b;return`<tr><td class="c">${i.id}</td><td>${i.name}</td><td class="c ${na?'':x?'t'+x:''}">${na?'لم يُلاحظ':x?x+'<br>'+levelName(i.id,x):'-'}</td><td class="pre">${na?'-':(a?(two?'الإجادة: ':'')+esc(a):'')+(two?'\n':'')+(b?(two?'التطوير: ':'')+esc(b):'')||'-'}</td></tr>`}).join('')}</tbody></table>
+  <h2>الدعم المقدم</h2>${v.supports.length?`<table><thead><tr><th style="width:21%">البند</th><th style="width:17%">نوع الدعم</th><th>الوصف</th><th class="c">الحالة</th></tr></thead><tbody>${v.supports.map(x=>`<tr><td>${itName(x.item)}</td><td>${esc(x.type)}</td><td class="pre">${esc(x.text)}</td><td class="c">${SUP_ST[x.status]}${x.date?'<br>'+x.date:''}</td></tr>`).join('')}</tbody></table>`:'<p>لم يُسجل دعم في هذه الزيارة.</p>'}
+  <h2>التوصيات</h2>${v.recs.length?`<table><thead><tr><th style="width:16%">البند</th><th>التوصية</th><th style="width:20%">دليل التنفيذ</th><th style="width:12%">المسؤول</th><th class="c">الأولوية</th><th class="c">الموعد</th></tr></thead><tbody>${v.recs.map(x=>`<tr><td>${itName(x.item)}</td><td class="pre">${esc(x.text)}</td><td>${esc(x.evidence||'-')}</td><td>${esc(x.owner)}</td><td class="c">${esc(x.prio)}</td><td class="c">${esc(x.due||'-')}</td></tr>`).join('')}</tbody></table>`:'<p>لم تُسجل توصيات في هذه الزيارة.</p>'}
+  ${p&&p.recs.length?`<h2>متابعة توصيات الزيارة السابقة (${fmtD(p.date)})</h2><table><thead><tr><th>التوصية</th><th class="c">الحالة</th></tr></thead><tbody>${p.recs.map(x=>`<tr><td class="pre">${esc(x.text)}</td><td class="c">${REC_ST[x.status]}</td></tr>`).join('')}</tbody></table>`:''}
+  ${v.data.general_notes?`<h2>ملاحظات عامة</h2><p class="pre">${esc(v.data.general_notes)}</p>`:''}
+  <div class="sign"><div>توقيع المعلم</div><div>توقيع ${esc(v.data.visitor_role||'المعلم الأول')}</div>${v.data.visitor_role==='مدير المدرسة'?'':'<div>توقيع مدير المدرسة</div>'}</div></div>`}
+function pBox([k,l]){const p=portalText(cur,k),n=plen(p.t);return`<div class="note" id="pb-${k}"><label for="pt-${k}">${l}</label><textarea id="pt-${k}" rows="7" data-pt="${k}">${esc(p.t)}</textarea><div class="row" style="align-items:center"><button class="btn" data-a="copy" data-p="${k}">نسخ</button><span class="cnt ${n>LIMIT?'late':'small'}">${n} من ${LIMIT} حرف</span>${p.edited?`<button class="link" data-a="regen" data-p="${k}">إعادة النص التلقائي</button>`:''}<span class="small pm">${p.t?portalMsg(p):'<span class="late">الحقل فارغ، وهو مطلوب في النظام.</span>'}</span></div></div>`}
+function stepReport(){const s=stats(cur),left=13-s.rated-s.na;
+  return`<h2>التقرير</h2><p class="lead">راجع التقرير، ثم نزّله أو اطبعه.</p>
+  ${left?`<div class="warn">بقي بدون تقدير: ${nb(left)}. <button class="link" data-a="missing">أكمل التقييم</button></div>`:''}
+  <div class="tools"><button class="btn main" data-a="xl1" data-id="${esc(cur.id)}">تنزيل إكسل</button><button class="btn" data-a="pdf">تنزيل PDF</button><button class="btn" data-a="print">طباعة</button>${navigator.canShare?'<button class="btn" data-a="share">مشاركة PDF</button>':''}</div>
+  <section class="panel tools" style="display:block;margin-bottom:24px"><h3>نصوص جاهزة لحقول النظام</h3><p class="small">أربعة نصوص مجمعة من الزيارة ولا تتجاوز 1000 حرف. انسخ كل نص والصقه في حقله.</p>${PORTAL.map(pBox).join('')}</section>
+  <div class="sheetwrap">${reportHtml(cur)}</div>`}
+
+/* ---------- الملفات ---------- */
+const loaded={};
+function lib(file,cdn,glob){if(window[glob])return Promise.resolve();return loaded[glob]=loaded[glob]||new Promise((ok,no)=>{const tryL=(u,next)=>{const s=document.createElement('script');s.src=u;s.onload=()=>window[glob]?ok():next();s.onerror=next;document.head.append(s)};tryL(file,()=>tryL(cdn,()=>{delete loaded[glob];no(new Error('lib'))}))})}
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+const fileName=(v,ext)=>`تقرير زيارة ${(v.teacher||v.data.teacher_name||'').replace(/[\\/:*?"<>|]/g,' ').trim()} ${v.data.visit_date||''}`.trim()+'.'+ext;
+async function busy(btn,fn){const t=btn.textContent;btn.disabled=true;btn.textContent='جارٍ التجهيز…';try{await fn()}catch(e){console.error(e);toast(e.message==='lib'?'تعذر تحميل أداة إنشاء الملف. تأكد من وجود مجلد lib بجانب الصفحة، أو من الاتصال بالإنترنت.':'تعذر إنشاء الملف. جرّب مرة أخرى، أو استخدم الطباعة.')}finally{btn.disabled=false;btn.textContent=t}}
+// ملف PDF: يرسم المتصفح التقرير بنفسه حتى تبقى الحروف العربية سليمة، ثم يُقسّم عند حدود الصفوف
+async function pdfBlob(v){
+  await lib('lib/jspdf.umd.min.js','https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js','jspdf');
+  let font='';try{await lib('lib/pdf-fonts.js','lib/pdf-fonts.js','PDF_FONTS');font=window.PDF_FONTS}catch(e){}
+  await document.fonts.ready;
+  const W=718,H=1046,M=10,wrap=document.createElement('div');wrap.className='pdfbox';wrap.innerHTML=reportHtml(v);const r=wrap.firstChild;
+  r.style.cssText=`min-width:0;width:${W}px;padding:0 1px 6px;font-family:${font?'Plex,':''}Tahoma,Arial,sans-serif`;document.body.append(wrap);
+  try{
+    const T=r.getBoundingClientRect().top,box=e=>{const b=e.getBoundingClientRect();return{t:b.top-T,b:b.bottom-T,e}},total=Math.ceil(r.getBoundingClientRect().height);
+    const bl=[...r.querySelectorAll('tr,h1,h2,p,.sign')].map(box).sort((a,b)=>a.t-b.t),pages=[];
+    let y=0,head=null;
+    while(y<total-1){const cap=H-(head?head.b-head.t:0),lim=y+cap;let cut=total,nh=null;
+      if(lim<total){cut=lim;const x=bl.find(b=>b.t<lim&&b.b>lim&&b.t>y);if(x)cut=x.t;
+        for(;;){const p=bl.filter(b=>b.b<=cut+1&&b.t>y).pop();if(p&&(p.e.tagName==='H2'||p.e.closest('thead')))cut=p.t;else break}
+        const n=bl.find(b=>b.t>=cut-1),th=n&&n.e.closest('tbody')&&n.e.closest('table').querySelector('thead tr');if(th&&n.t>box(th).b-1)nh=box(th)}
+      pages.push({y,h:cut-y,head});y=cut;head=nh}
+    const css=[...document.styleSheets].flatMap(s=>{try{return[...s.cssRules]}catch(e){return[]}}).filter(x=>x.selectorText&&/^(\.report|\.sign|\.t[1-5]|\*|h1|:root)/.test(x.selectorText)).map(x=>x.cssText).join('\n').replace(/:root/g,'.pdfroot');
+    const S=innerWidth<700?1.7:2,body=new XMLSerializer().serializeToString(r);
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W*S}" height="${total*S}" viewBox="0 0 ${W} ${total}"><foreignObject width="${W}" height="${total}"><div xmlns="http://www.w3.org/1999/xhtml" class="pdfroot" dir="rtl" style="line-height:1.7"><style>${(font+css).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</style>${body}</div></foreignObject></svg>`;
+    const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();await new Promise(k=>setTimeout(k,150));
+    const pdf=new jspdf.jsPDF({unit:'mm',format:'a4'}),k=(210-2*M)/W;
+    pages.forEach((p,n)=>{const hh=p.head?p.head.b-p.head.t:0,c=document.createElement('canvas');c.width=W*S;c.height=Math.ceil((p.h+hh)*S);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+      if(p.head)g.drawImage(img,0,p.head.t*S,W*S,hh*S,0,0,W*S,hh*S);g.drawImage(img,0,p.y*S,W*S,p.h*S,0,hh*S,W*S,p.h*S);
+      if(n)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.93),'JPEG',M,M,W*k,(p.h+hh)*k);pdf.setFontSize(9);pdf.text(`${n+1} / ${pages.length}`,105,292,{align:'center'})});
+    return pdf.output('blob')
+  }finally{wrap.remove()}}
+
+/* ---------- إكسل ---------- */
+const XC={1:'2F7D4F',2:'9CC26A',3:'ECD06A',4:'E09A50',5:'A8432F'},thin={style:'thin',color:{argb:'FF9FB6BE'}},BR={top:thin,bottom:thin,left:thin,right:thin};
+const fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:'FF'+c}});
+const xd=s=>{const d=parseD(s);return d?new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())):''};
+async function newBook(){await lib('lib/exceljs.min.js','https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js','ExcelJS');const w=new ExcelJS.Workbook();w.creator='المرشد الإشرافي';w.created=new Date();w.calcProperties={fullCalcOnLoad:true};return w}
+function sheet(w,name,widths,o={}){const s=w.addWorksheet(name,{views:[{rightToLeft:true,showGridLines:false,...(o.freeze?{state:'frozen',ySplit:o.freeze,xSplit:o.x||0}:{})}],pageSetup:{paperSize:9,orientation:o.portrait?'portrait':'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}}});
+  s.columns=widths.map(x=>({width:x}));if(o.freeze)s.pageSetup.printTitlesRow=`${o.freeze}:${o.freeze}`;return s}
+function title(s,t,n,sub){s.mergeCells(1,1,1,n);const c=s.getCell(1,1);c.value=t;c.font={name:'Arial',size:16,bold:true,color:{argb:'FF14516A'}};c.alignment={horizontal:'right',vertical:'middle',readingOrder:'rtl'};s.getRow(1).height=30;
+  if(sub){s.mergeCells(2,1,2,n);const d=s.getCell(2,1);d.value=sub;d.font={name:'Arial',size:10,color:{argb:'FF4E6771'}};d.alignment={horizontal:'right',vertical:'middle',wrapText:true,readingOrder:'rtl'};s.getRow(2).height=20}}
+function put(s,r,vals,o={}){const row=s.getRow(r);let lines=1;vals.forEach((v,i)=>{const c=row.getCell(i+1);c.value=v===''||v==null?null:v;c.font={name:'Arial',size:11,bold:!!o.head,color:{argb:o.head?'FFFFFFFF':'FF12323F'}};c.border=BR;if(o.head)c.fill=fill('14516A');
+    c.alignment={wrapText:true,vertical:o.head?'middle':'top',horizontal:o.head||(o.center||[]).includes(i+1)?'center':'right',readingOrder:'rtl'};if(v instanceof Date)c.numFmt='yyyy/mm/dd';
+    if(typeof v==='string'){const w=s.getColumn(i+1).width||10;lines=Math.max(lines,v.split('\n').reduce((n,x)=>n+Math.max(1,Math.ceil(x.length/(w*1.02))),0))}});
+  row.height=Math.min(400,Math.max(o.head?26:20,lines*15.5+5))}
+function tint(s,ref){s.addConditionalFormatting({ref,rules:[1,2,3,4,5].map(n=>({type:'cellIs',operator:'equal',formulae:[n],priority:n,style:{fill:{type:'pattern',pattern:'solid',bgColor:{argb:'FF'+XC[n]}},font:{bold:true,color:{argb:n===1||n===5?'FFFFFFFF':'FF12323F'}}}}))})}
+function listVal(s,col,a,b,opts){for(let r=a;r<=b;r++)s.getCell(r,col).dataValidation={type:'list',allowBlank:true,formulae:[`"${opts.join(',')}"`]}}
+function statusTint(s,ref,first){s.addConditionalFormatting({ref,rules:[{type:'expression',formulae:[`${first}="تم التنفيذ"`],priority:1,style:{fill:{type:'pattern',pattern:'solid',bgColor:{argb:'FFCFE6C0'}}}},{type:'expression',formulae:[`${first}="قيد التنفيذ"`],priority:2,style:{fill:{type:'pattern',pattern:'solid',bgColor:{argb:'FFF7E9B0'}}}}]})}
+async function xlOne(v){const w=await newBook(),s=sheet(w,'تقرير الزيارة',[6,24,24,12,14,54,54],{freeze:0}),st=stats(v),I=info(v);
+  title(s,'تقرير زيارة صفية',7);let r=3;
+  for(let i=0;i<8;i+=2){const row=s.getRow(r);[[1,I[i][0]],[3,I[i][1]],[6,I[i+1]]].forEach(()=>{});
+    s.mergeCells(r,1,r,2);s.mergeCells(r,3,r,5);const A=s.getCell(r,1),B=s.getCell(r,3),C=s.getCell(r,6),D=s.getCell(r,7);A.value=I[i][0];C.value=I[i+1][0];
+    B.value=I[i][1]||'-';D.value=I[i+1][0]==='التاريخ'&&xd(v.data.visit_date)?xd(v.data.visit_date):I[i+1][1]||'-';if(D.value instanceof Date)D.numFmt='yyyy/mm/dd';
+    [A,B,C,D].forEach((c,k)=>{c.font={name:'Arial',size:11,bold:k%2===0};c.border=BR;c.alignment={horizontal:'right',vertical:'middle',wrapText:true,readingOrder:'rtl'};if(k%2===0)c.fill=fill('DCEBF0')});row.height=22;r++}
+  r++;const h=r;put(s,h,['م','المجال','البند','التقدير','المستوى','جوانب الإجادة وأدلتها','الجوانب التي تحتاج إلى تطوير وأدلتها'],{head:1});
+  ITEMS.forEach((i,n)=>{const x=scoreOf(v,i.id),na=v.data['na-'+i.id];put(s,h+1+n,[i.id,i.domain,i.name,x||null,na?'لم يُلاحظ':levelName(i.id,x)||'بدون تقدير',na?'':fb(v,i.id,'strength'),na?'':fb(v,i.id,'improvement')],{center:[1,4,5]})});
+  s.pageSetup.printTitlesRow=`${h}:${h}`;const a=h+1,b=h+13,D=`D${a}:D${b}`;tint(s,D);r=b+2;
+  [['عدد البنود المقيّمة',`COUNT(${D})`,st.rated],['بنود الإجادة (1 و2)',`COUNTIF(${D},"<=2")`,st.strong],['بنود التطوير (3 فأعلى)',`COUNTIF(${D},">=3")`,st.weak],['متوسط التقدير (1 هو الأفضل)',`IF(COUNT(${D})=0,"-",AVERAGE(${D}))`,st.avg??'-']].forEach(([l,f,res])=>{s.mergeCells(r,1,r,3);const c=s.getCell(r,1),d=s.getCell(r,4);c.value=l;d.value={formula:f,result:res};d.numFmt=l.startsWith('متوسط')?'0.0':'0';[c,d].forEach(e=>{e.font={name:'Arial',size:11,bold:true};e.border=BR;e.alignment={horizontal:e===c?'right':'center',readingOrder:'rtl'}});c.fill=fill('DCEBF0');r++});
+  if(v.data.general_notes){r++;s.mergeCells(r,1,r,3);s.mergeCells(r,4,r,7);s.getCell(r,1).value='ملاحظات عامة';s.getCell(r,4).value=v.data.general_notes;[1,4].forEach(c=>{const e=s.getCell(r,c);e.font={name:'Arial',size:11,bold:c===1};e.border=BR;e.alignment={wrapText:true,vertical:'top',horizontal:'right',readingOrder:'rtl'}});s.getRow(r).height=Math.max(22,Math.ceil(v.data.general_notes.length/125)*16+8)}
+  r+=2;[[1,'توقيع المعلم'],[4,'توقيع '+(v.data.visitor_role||'المعلم الأول')],...(v.data.visitor_role==='مدير المدرسة'?[]:[[7,'توقيع مدير المدرسة']])].forEach(([c,t])=>{const e=s.getCell(r,c);e.value=t;e.font={name:'Arial',size:11,bold:true};e.alignment={horizontal:'right',readingOrder:'rtl'}});
+  supSheet(w,[v]);recSheet(w,[v]);
+  const p=sheet(w,'نصوص النظام',[30,100,14],{portrait:true});title(p,'نصوص جاهزة لحقول النظام',3,'الحد الأقصى لكل حقل 1000 حرف. انسخ خلية النص والصقها في الحقل المقابل.');put(p,4,['الحقل','النص','عدد الحروف'],{head:1});
+  PORTAL.forEach(([k,l],n)=>{const t=portalText(v,k).t;put(p,5+n,[l,t,{formula:`LEN(B${5+n})`,result:t.length}],{center:[3]})});
+  return book(w)}
+const book=async w=>new Blob([await w.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+function supSheet(w,vs){const s=sheet(w,'الدعم المقدم',[8,24,13,24,20,62,12,13],{freeze:3});title(s,'الدعم المقدم للمعلمين',8);put(s,3,['رقم الزيارة','المعلم','تاريخ الزيارة','البند','نوع الدعم','الوصف','الحالة','تاريخ الدعم'],{head:1});let r=4;
+  vs.forEach((v,n)=>v.supports.forEach(x=>put(s,r++,[n+1,v.data.teacher_name,xd(v.data.visit_date),itName(x.item),x.type,x.text,SUP_ST[x.status],xd(x.date)],{center:[1,3,7,8]})));
+  if(r===4)s.getCell(4,1).value='لا يوجد دعم مسجل.';else{listVal(s,7,4,r-1,Object.values(SUP_ST));s.autoFilter=`A3:H${r-1}`}return s}
+function recSheet(w,vs){const s=sheet(w,'التوصيات',[8,24,13,24,56,34,18,11,13,14],{freeze:3});title(s,'التوصيات ومتابعة تنفيذها',10,'غيّر الحالة من القائمة في العمود الأخير.');put(s,3,['رقم الزيارة','المعلم','تاريخ الزيارة','البند','التوصية','دليل التنفيذ','المسؤول','الأولوية','الموعد','الحالة'],{head:1});let r=4;
+  vs.forEach((v,n)=>v.recs.forEach(x=>put(s,r++,[n+1,v.data.teacher_name,xd(v.data.visit_date),itName(x.item),x.text,x.evidence,x.owner,x.prio,xd(x.due),REC_ST[x.status]],{center:[1,3,8,9,10]})));
+  if(r===4)s.getCell(4,1).value='لا توجد توصيات مسجلة.';else{listVal(s,10,4,r-1,Object.values(REC_ST));statusTint(s,`J4:J${r-1}`,'J4');s.autoFilter=`A3:J${r-1}`}return s}
+async function xlAll(vs){vs=vs.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''));const w=await newBook(),N=vs.length,L=i=>{let s='';while(i){s=String.fromCharCode(65+(i-1)%26)+s;i=(i-1)/26|0}return s};
+  const s=sheet(w,'الزيارات',[8,24,13,22,14,13,26,...ITEMS.map(()=>7.5),10,10,10,10],{freeze:3,x:2});title(s,'سجل الزيارات الصفية',24,'التقدير من 1 (الأفضل) إلى 5. الخلية الفارغة تعني أن البند لم يُلاحظ أو لم يُقيّم.');
+  put(s,3,['رقم الزيارة','المعلم','التاريخ','المدرسة','الصف','الفرع','عنوان الدرس',...ITEMS.map(i=>i.name),'المتوسط','بنود التطوير','عدد الدعم','توصيات لم تكتمل'],{head:1});s.getRow(3).height=112;ITEMS.forEach((_,n)=>{s.getCell(3,8+n).alignment={textRotation:90,horizontal:'center',vertical:'middle',wrapText:true}});
+  vs.forEach((v,n)=>{const r=4+n,t=stats(v),R=`H${r}:T${r}`;put(s,r,[n+1,v.data.teacher_name,xd(v.data.visit_date),v.data.school_name,[v.data.class_grade,v.data.class_section].filter(Boolean).join(' / '),v.data.subject_branch,v.data.lesson_title,...t.scores,{formula:`IF(COUNT(${R})=0,"-",AVERAGE(${R}))`,result:t.avg??'-'},{formula:`COUNTIF(${R},">=3")`,result:t.weak},{formula:`COUNTIF('الدعم المقدم'!$A:$A,A${r})`,result:v.supports.length},{formula:`COUNTIFS('التوصيات'!$A:$A,A${r},'التوصيات'!$J:$J,"<>تم التنفيذ")`,result:v.recs.filter(x=>x.status!=='done').length}],{center:[1,3,...ITEMS.map((_,k)=>8+k),21,22,23,24]});s.getCell(r,21).numFmt='0.0'});
+  tint(s,`H4:T${3+N}`);s.autoFilter=`A3:X${3+N}`;
+  const d=sheet(w,'احتياجات التطوير',[6,30,28,14,14,18,16],{portrait:true});title(d,'احتياجات التطوير بحسب البنود',7,'تُحسب من ورقة الزيارات، وتساعد في تحديد أولويات الورش التدريبية.');put(d,4,['م','المجال','البند','مرات التقييم','المتوسط','مرات الحاجة للتطوير','نسبة الحاجة'],{head:1});
+  ITEMS.forEach((i,n)=>{const c=L(8+n),R=`'الزيارات'!${c}4:${c}${3+N}`,r=5+n,x=vs.map(v=>scoreOf(v,i.id)).filter(Boolean),wk=x.filter(k=>k>=3).length;put(d,r,[i.id,i.domain,i.name,{formula:`COUNT(${R})`,result:x.length},{formula:`IF(D${r}=0,"-",AVERAGE(${R}))`,result:x.length?x.reduce((a,b)=>a+b,0)/x.length:'-'},{formula:`COUNTIF(${R},">=3")`,result:wk},{formula:`IF(D${r}=0,"-",F${r}/D${r})`,result:x.length?wk/x.length:'-'}],{center:[1,4,5,6,7]});d.getCell(r,5).numFmt='0.0';d.getCell(r,7).numFmt='0%'});
+  d.addConditionalFormatting({ref:'G5:G17',rules:[{type:'dataBar',priority:1,cfvo:[{type:'num',value:0},{type:'num',value:1}],color:{argb:'FFE09A50'}}]});
+  supSheet(w,vs);recSheet(w,vs);return book(w)}
+
+/* ---------- التثبيت كتطبيق ---------- */
+let askInstall=null;
+function isApp(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();askInstall=e});
+addEventListener('appinstalled',()=>{askInstall=null;navigator.storage?.persist?.();document.querySelectorAll('[data-a=install]').forEach(b=>b.remove());toast('ثُبّت التطبيق. تجده بين تطبيقات جهازك.')});
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(e=>console.warn('sw',e));
+function installHelp(){
+  const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),and=/Android/.test(u);
+  const G=[['ios','الآيفون والآيباد',['افتح الموقع في متصفح Safari.','اضغط زر المشاركة (مربع يخرج منه سهم).','اختر «إضافة إلى الشاشة الرئيسية»، ثم «إضافة».'],'التطبيق على الآيفون لا يقرأ الزيارات المحفوظة في Safari. إن كانت لديك زيارات، فنزّل نسخة احتياطية أولًا، ثم استعدها من داخل التطبيق.'],
+   ['and','هاتف أندرويد',['افتح الموقع في متصفح Chrome.','اضغط قائمة النقاط الثلاث أعلى الشاشة.','اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».']],
+   ['pc','الحاسوب',['افتح الموقع في متصفح Chrome أو Edge.','اضغط رمز التثبيت في طرف شريط العنوان، أو افتح قائمة المتصفح.','اختر «تثبيت».']]];
+  const me=ios?'ios':and?'and':'pc';G.sort((a,b)=>(b[0]===me)-(a[0]===me));
+  const d=document.createElement('dialog');d.className='dlg';d.setAttribute('aria-labelledby','dlgt');
+  d.innerHTML=`<h2 id="dlgt">تثبيت التطبيق</h2>${/^https?:$/.test(location.protocol)?'':'<p class="warn">هذه نسخة مفتوحة من ملف على الجهاز. التثبيت يعمل بعد رفع الموقع وفتحه من رابطه.</p>'}${G.map(([k,t,s,n])=>`<details ${k===me?'open':''}><summary>${t}</summary><ol>${s.map(x=>`<li>${x}</li>`).join('')}</ol>${n?`<p class="warn">${n}</p>`:''}</details>`).join('')}<button class="btn main">إغلاق</button>`;
+  d.querySelector('.btn').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
+
+/* ---------- الأحداث ---------- */
+function startNew(){const last=sortV(readAll()).find(v=>v.id)||{data:{}};
+  cur=norm({id:uid(),data:{school_name:last.data.school_name||'مدرسة بلال بن رباح',visit_date:today(),visitor_name:last.data.visitor_name||'',visitor_role:last.data.visitor_role||'المعلم الأول'}});errs={};dirty=false;location.hash=`#v/${cur.id}/1`}
+const byId=id=>cur&&cur.id===id?cur:readAll().find(v=>v.id===id);
+function checkInfo(){errs={};if(!(cur.data.teacher_name||'').trim())errs.teacher_name='اكتب اسم المعلم للمتابعة.';if(!cur.data.visit_date)errs.visit_date='حدد تاريخ الزيارة للمتابعة.';return!Object.keys(errs).length}
+const A={
+  install:async()=>{if(!askInstall)return installHelp();const e=askInstall;askInstall=null;await e.prompt()},
+  new:startNew,home:()=>go('#'),
+  open:b=>{errs={};go(`#v/${encodeURIComponent(b.dataset.id)}/${b.dataset.s}`)},
+  fuall:()=>{fuAll=!fuAll;home()},
+  del:b=>{const a=readAll(),v=a.find(x=>x.id===b.dataset.id);writeAll(a.filter(x=>x!==v));home();toast('حُذفت الزيارة.','تراجع',()=>{const z=readAll();z.push(v);writeAll(z);if(!cur)home()})},
+  step:b=>{const n=+b.dataset.n;if(n>1&&!checkInfo()){if($('#teacher_name')){visit(1);}else{go(`#v/${cur.id}/1`)}const e=$('#'+Object.keys(errs)[0]);e&&e.focus();return}errs={};go(`#v/${encodeURIComponent(cur.id)}/${n}`)},
+  pick:b=>{const k=b.dataset.k;cur.data[k]=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(k==='subject_branch')ITEMS.forEach(i=>scoreOf(cur,i.id)&&autoNote(i.id,true));touch()},
+  jump:b=>$('#it'+b.dataset.id).scrollIntoView(),
+  rate:b=>{const id=+b.dataset.id,n=+b.dataset.n;item(id).fields.forEach(f=>cur.data[`select-${id}-${f.f}`]=f.o[n-1]);delete cur.data['na-'+id];autoNote(id);refreshItem(id);touch()},
+  na:b=>{const id=+b.dataset.id;if(cur.data['na-'+id])delete cur.data['na-'+id];else cur.data['na-'+id]='1';refreshItem(id);touch()},
+  clear:b=>{const id=+b.dataset.id;item(id).fields.forEach(f=>cur.data[`select-${id}-${f.f}`]='');['strength','improvement'].forEach(k=>{if(canned(id,cur.data[`fb-${id}-${k}`]))cur.data[`fb-${id}-${k}`]=''});refreshItem(id);touch()},
+  both:b=>{opened.add(cur.id+b.dataset.id);refreshItem(+b.dataset.id)},
+  adds:b=>{const id=+b.dataset.id,x=bankFor(id).s[b.dataset.n]||['تغذية راجعة فردية',''],p=['ورشة تدريبية','زيارة تبادلية','متابعة دورية','حلقة نقاش','درس توضيحي','تدريس مشترك'].includes(x[0]);cur.supports.push({id:uid(),item:id,type:x[0],text:x[1],src:x[1]||undefined,status:p?'plan':'done',date:p?'':cur.data.visit_date||today()});added(id,'supports')},
+  addr:b=>{const id=+b.dataset.id,x=bankFor(id).r[b.dataset.n]||['',14,''];cur.recs.push({id:uid(),item:id,text:x[0],src:x[0]||undefined,prio:prioOf(cur,id),due:addDays(cur.data.visit_date,x[1]),evidence:x[2],owner:'المعلم',status:'open'});added(id,'recs')},
+  rm:b=>{const k=b.dataset.e,i=cur[k].findIndex(x=>x.id===b.dataset.r),x=cur[k][i],v=cur;cur[k].splice(i,1);refreshAct(+b.dataset.id);touch();toast(k==='recs'?'حُذفت التوصية.':'حُذف الدعم.','تراجع',()=>{v[k].splice(i,0,x);saveVisit(v);if(cur&&cur.id===v.id&&$('#ac'+x.item))refreshAct(x.item)})},
+  missing:()=>{const i=ITEMS.find(i=>!scoreOf(cur,i.id)&&!cur.data['na-'+i.id]);go(`#v/${encodeURIComponent(cur.id)}/2`);setTimeout(()=>i&&$('#it'+i.id)?.scrollIntoView(),80)},
+  regen:b=>{delete cur.data['portal-'+b.dataset.p];touch();$('#pb-'+b.dataset.p).outerHTML=pBox(PORTAL.find(p=>p[0]===b.dataset.p))},
+  copy:async b=>{const t=$('#pt-'+b.dataset.p);try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}toast('نُسخ النص.')},
+  print:()=>print(),
+  pdf:b=>busy(b,async()=>save(await pdfBlob(cur),fileName(cur,'pdf'))),
+  share:b=>busy(b,async()=>{const f=new File([await pdfBlob(cur)],fileName(cur,'pdf'),{type:'application/pdf'});if(!navigator.canShare({files:[f]})){save(f,f.name);toast('المشاركة غير متاحة هنا، فنُزّل الملف بدلًا منها.');return}try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError'){save(f,f.name);toast('تعذرت المشاركة، فنُزّل الملف بدلًا منها.')}}}),
+  xl1:b=>busy(b,async()=>{flush();const v=byId(b.dataset.id);save(await xlOne(v),fileName(v,'xlsx'))}),
+  xlall:b=>busy(b,async()=>save(await xlAll(readAll()),`سجل الزيارات ${today()}.xlsx`)),
+  backup:()=>save(new Blob([JSON.stringify({type:'supervisory_backup',version:2,date:new Date().toISOString(),history:readAll()},null,2)],{type:'application/json'}),`نسخة احتياطية ${today()}.json`),
+  restore:()=>$('#imp').click()};
+function added(id,k){refreshAct(id);touch();const l=document.querySelectorAll(`#ac${id} .card textarea[data-e="${k}"]`),t=l[l.length-1];if(t&&!t.value)t.focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b)});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+  if(t.id==='q'){q=t.value;$('#vl').innerHTML=vList(sortV(readAll()));return}
+  if(d.k){cur.data[d.k]=t.value;touch();if(d.k==='teacher_name')$('.top b').textContent=t.value||'زيارة جديدة'}
+  else if(d.e){const o=cur[d.e].find(x=>x.id===d.r);if(o){o[d.p]=t.value;touch();const m=t.closest('.card').querySelector('summary');if(m)m.innerHTML=meta(d.e,o)}}
+  else if(d.pt){cur.data['portal-'+d.pt]=t.value;touch();const n=plen(t.value),c=$('#pb-'+d.pt+' .cnt');c.textContent=`${n} من ${LIMIT} حرف`;c.className='cnt '+(n>LIMIT?'late':'small');$('#pb-'+d.pt+' .pm').textContent=''}});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+  if(d.sel){const id=+d.sel;cur.data[`select-${id}-${d.f}`]=t.value;autoNote(id);refreshItem(id);touch()}
+  else if(d.c==='recst'){flush();const v=readAll().find(x=>x.id===d.v),r=v&&v.recs.find(x=>x.id===d.r);if(r){r.status=t.value;saveVisit(v);toast('حُدّثت حالة التوصية: '+REC_ST[t.value]+'.');if(!cur&&t.value==='done')home()}}
+  else if(t.id==='more'&&t.value){const id=t.value;extra.add(cur.id+'_'+id);$('#pg').innerHTML=stepAct();$('#ac'+id).scrollIntoView()}
+  else if(d.pt){$('#pb-'+d.pt).outerHTML=pBox(PORTAL.find(p=>p[0]===d.pt))}
+  else if(d.k==='teacher_name'){const p=prevVisit(cur);if(p&&!cur.data.subject_branch&&p.data.subject_branch){cur.data.subject_branch=p.data.subject_branch;document.querySelectorAll('[data-k=subject_branch]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===cur.data.subject_branch))}if(t.value.trim())t.parentNode.querySelector('.err')?.remove();$('#prev').innerHTML=prevBox()}
+  else if(d.k==='visit_date')$('#prev').innerHTML=prevBox();
+  else if(t.id==='imp'){const f=t.files[0];if(!f)return;f.text().then(x=>{const j=JSON.parse(x),inn=[...(Array.isArray(j.history)?j.history:[])].filter(v=>v&&typeof v==='object').map(norm);if(!Array.isArray(j.history)&&!j.draft)throw 0;
+      if(j.draft&&hasWork(j.draft)&&!inn.some(v=>sameData(v.data,j.draft))){const v=draftToVisit(j.draft);v.teacher=j.draft.teacher_name||'';v.date=j.draft.visit_date||'';inn.push(v)}
+      const a=readAll();let add=0,up=0;inn.forEach(v=>{const i=a.findIndex(y=>y.id===v.id);if(i<0){if(v.id.startsWith('draft-')&&a.some(y=>sameData(y.data,v.data)))return;a.push(v);add++}else if((v.lastUpdated||v.created||'')>(a[i].lastUpdated||a[i].created||'')){a[i]=v;up++}});
+      if(!writeAll(a))return;home();toast(`استُعيدت النسخة. زيارات مضافة: ${add}، محدّثة: ${up}. بقيت زياراتك الحالية كما هي.`)}).catch(()=>toast('هذا الملف ليس نسخة احتياطية صالحة. اختر ملف json نُزّل من هذا الموقع.'));t.value=''}});
+migrate();route();
+</script>
+</body>
+</html>
